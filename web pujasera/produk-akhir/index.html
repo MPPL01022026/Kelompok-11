@@ -212,16 +212,22 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
    foto: opsional. Bila kosong, otomatis mencari foto/<nama-menu>.jpg (mis. foto/nasi-goreng.jpg), lalu .png, lalu .jpeg.
    kontak: nomor WhatsApp format 62812xxxx. */
 const DATA = {
-  kedai: { alamat: null, jam: null, kontak: null, peta: null },
+  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null },
   menu: [
     { nama: "Nasi goreng", kategori: "Makanan", ikon: "🍛", ket: "", harga: null, foto: null, varian: [
-        { nama: "Original", harga: null },
-        { nama: "Pakai telur", harga: null },
-        { nama: "Pakai ayam", harga: null } ] },
-    { nama: "Nasi ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: null, foto: null, varian: [] },
-    { nama: "Jus", kategori: "Minuman", ikon: "🍹", ket: "Aneka jus segar", harga: null, foto: null, varian: [] },
-    { nama: "Es teh", kategori: "Minuman", ikon: "🍵", ket: "", harga: null, foto: null, varian: [] },
-    { nama: "Minuman sachet", kategori: "Minuman", ikon: "🧃", ket: "", harga: null, foto: null, varian: [] }
+        { nama: "Original", harga: 10000 },
+        { nama: "Pakai telur", harga: 12000 },
+        { nama: "Pakai ayam", harga: 15000 } ] },
+    { nama: "Nasi ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: 12000, foto: null, varian: [] },
+    { nama: "Jus", kategori: "Minuman", ikon: "🍹", ket: "Aneka jus segar", harga: null, foto: null, varian: [
+        { nama: "Jus alpukat", harga: 5000 },
+        { nama: "Jus mangga", harga: 5000 },
+        { nama: "Jus jeruk", harga: 5000 },
+        { nama: "Jus jambu", harga: 5000 },
+        { nama: "Jus semangka", harga: 5000 },
+        { nama: "Jus buah naga", harga: 5000 } ] },
+    { nama: "Es teh", kategori: "Minuman", ikon: "🍵", ket: "", harga: 5000, foto: null, varian: [] },
+    { nama: "Minuman sachet", kategori: "Minuman", ikon: "🧃", ket: "", harga: 5000, foto: null, varian: [] }
   ]
 };
 /* ===== akhir DATA ===== */
@@ -255,17 +261,12 @@ function renderMenu(){
     const b = document.createElement("div"); b.className = "cb";
     const h = document.createElement("h3"); h.textContent = m.nama; b.appendChild(h);
     if (m.ket){ const d = document.createElement("p"); d.className = "d"; d.textContent = m.ket; b.appendChild(d); }
-    if (m.varian && m.varian.length){
-      const ul = document.createElement("ul"); ul.className = "vr";
-      m.varian.forEach(v => { const li = document.createElement("li"); const n = document.createElement("span"); n.textContent = v.nama;
-        const p = document.createElement("b"); if (v.harga == null){ p.className = "na"; p.textContent = "Harga menyusul"; } else p.textContent = rp(v.harga);
-        li.append(n,p); ul.appendChild(li); });
-      b.appendChild(ul);
-    } else {
-      const p = document.createElement("div"); p.className = "price";
-      if (m.harga == null){ p.classList.add("na"); p.textContent = "Harga menyusul"; } else p.textContent = rp(m.harga);
-      b.appendChild(p);
-    }
+        const baris = (m.varian && m.varian.length) ? m.varian : [{ nama: "Harga", harga: m.harga }];
+    const ul = document.createElement("ul"); ul.className = "vr";
+    baris.forEach(v => { const li = document.createElement("li"); const n = document.createElement("span"); n.textContent = v.nama;
+      const p = document.createElement("b"); if (v.harga == null){ p.className = "na"; p.textContent = "Harga menyusul"; } else p.textContent = rp(v.harga);
+      li.append(n,p); ul.appendChild(li); });
+    b.appendChild(ul);
     c.append(ph,b); g.appendChild(c);
   });
   $("count").textContent = list.length + " menu ditampilkan";
