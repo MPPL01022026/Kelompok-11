@@ -16,6 +16,8 @@
 ![Prodi](https://img.shields.io/badge/Teknik%20Informatika-Universitas%20Samudra-00b4ff?style=flat-square)
 ![Matkul](https://img.shields.io/badge/MPPL-Manajemen%20Proyek%20Perangkat%20Lunak-0d47a1?style=flat-square)
 
+<a href="https://mppl01022026.github.io/Kelompok-11/web%20pujasera/produk-akhir/"><img src="https://img.shields.io/badge/%F0%9F%8D%BD%EF%B8%8F%20BUKA%20WEBSITE%20KEDAI%20PUJASERA-c8522b?style=for-the-badge" alt="Buka website Kedai Pujasera"></a>
+
 **Merencanakan versi digital UMKM Kedai Pujasera: menu, foto produk, harga, dan informasi kedai dalam satu website.**
 
 </div>
@@ -190,6 +192,8 @@ Klik tiap level untuk melihat isinya.
 <div align="center">
 <img src="assets/gantt.svg" alt="Gantt ringkas 9 tahapan proyek, 19 Oktober sampai 27 November 2026" width="100%">
 </div>
+
+> 🍽️ **Website Kedai Pujasera:** [klik di sini untuk membuka website](https://mppl01022026.github.io/Kelompok-11/web%20pujasera/produk-akhir/)
 
 > 🔎 **Versi interaktif:** buka **[halaman Gantt interaktif](https://mppl01022026.github.io/Kelompok-11/)**
 ### 🎯 Tenggat dan Tahap Tugas
