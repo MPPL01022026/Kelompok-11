@@ -14,7 +14,7 @@ Dokumen ini membandingkan jadwal baseline di [Jadwal dan Gantt Chart](../tahap-2
 
 | Kode | Aktivitas | PIC | Rencana | Realisasi | Selisih (hari) | Status | Bukti |
 | --- | --- | --- | :-: | :-: | :-: | :-: | --- |
-| 2.3 | Jadwal dan Gantt Chart | Hafiz | 19–20 Okt | *isi* | *isi* | *isi* | *isi: tautan commit/berkas* |
+| 2.3 | Jadwal dan Gantt Chart | Hafiz | 19–20 Okt | *isiiiii* | *isi* | *isi* | *isi: tautan commit/berkas* |
 | 2.5 | Resource & Responsibility Plan | Andi | 19–20 Okt | *isi* | *isi* | *isi* | *isi: tautan commit/berkas* |
 | 2.6 | Estimasi manday | Kharisa | 21 Okt | *isi* | *isi* | *isi* | *isi: tautan commit/berkas* |
 | 2.7 | Estimasi biaya | Hafiz | 22 Okt | *isi* | *isi* | *isi* | *isi: tautan commit/berkas* |
