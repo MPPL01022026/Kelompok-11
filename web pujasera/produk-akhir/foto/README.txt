@@ -1,0 +1,1 @@
+Simpan foto menu di sini. Nama berkas = nama menu huruf kecil, spasi jadi tanda minus, mis. nasi-goreng.jpg, nasi-ayam-caplak.jpg, jus.jpg, es-teh.jpg. Foto utama halaman: hero.jpg. Format: jpg, png, jpeg, atau webp. Disarankan lebar sekitar 800 px.
