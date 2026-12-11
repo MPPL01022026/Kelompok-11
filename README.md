@@ -69,7 +69,7 @@ Proyek ini adalah tugas kelompok dengan studi kasus Kedai Pujasera. Kami berenca
 | 1 | Andi Saputra | `230504081` | [`Andyganteng`](https://github.com/saputraandy95570-crypto) | Inisiasi, skenario pengujian, laporan proyek |
 | 2 | Muhammad Hafiz Akbar | `230504077` | [`Apizzz2`](https://github.com/Apizzz2) | Perencanaan, repositori GitHub, dokumentasi repo |
 | 3 | Arya Diansyah | `230504063` | [`Aryajisung11`](https://github.com/Aryajisung11) | Perancangan, tampilan halaman, pengujian |
-| 4 | Kharisa Ariyana | `230504069` | [`Ica`](https://github.com/Ica) | Analisis kebutuhan, konten kedai, presentasi |
+| 4 | Kharisa Ariyana | `230504069` | [`Kharisa Ariyana`](https://github.com/kharisaariyana1-tech) | Analisis kebutuhan, konten kedai, presentasi |
 
 **Program Studi:** Teknik Informatika &nbsp;|&nbsp; **Fakultas:** Sains dan Teknologi &nbsp;|&nbsp; **Universitas:** Universitas Samudra
 **Mata kuliah:** Manajemen Proyek Perangkat Lunak &nbsp;|&nbsp; **Dosen pengampu:** Cut Alna Fadhilla, S.Kom., M.Sc
