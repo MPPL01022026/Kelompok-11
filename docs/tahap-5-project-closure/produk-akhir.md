@@ -32,10 +32,3 @@
 
 1. Unduh atau salin repositori.
 2. Buka `produk-akhir/index.html` di peramban, atau lewat GitHub Pages: `.../Kelompok-11/produk-akhir/`.
-3. Untuk mengisi data: buka `produk-akhir/index.html?edit`, isi alamat, jam, kontak, dan harga menu, klik **Hasilkan data**, lalu tempel hasilnya menggantikan blok `DATA` di `index.html`.
-
-## 4. Hal yang Belum Selesai
-
-| Hal | Alasan | Saran lanjutan |
-| --- | --- | --- |
-| Harga, foto, alamat, jam buka, kontak | Data dari pemilik belum dimasukkan | Isi lewat mode ubah data, lalu uji ulang U06 dan U07 |
