@@ -3,211 +3,360 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kedai Pujasera — Menu dan Informasi</title>
-<meta name="description" content="Menu, harga, dan informasi Kedai Pujasera. Proyek Kelompok 11 MPPL Universitas Samudra.">
+<title>Kedai Pujasera — Menu, Harga, dan Informasi</title>
+<meta name="description" content="Daftar menu lengkap, harga, dan informasi Kedai Pujasera. Proyek Kelompok 11 MPPL Universitas Samudra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7f3;--ink:#1c2b24;--muted:#5b6b63;--green:#1f5a41;--green2:#2c7a58;--orange:#e8801a;--line:#d5ddd6;--card:#fff}
+:root{
+  --cream:#fbf6ec;--paper:#fffdf8;--ink:#23201b;--muted:#6f675b;--line:#e8dfcd;
+  --green:#1d4a38;--green-d:#14352a;--terra:#c8522b;--terra-d:#a94121;--gold:#e9b44c;
+  --r:16px;--shadow:0 1px 2px rgba(35,32,27,.06),0 8px 24px rgba(35,32,27,.08);
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter","Segoe UI",system-ui,sans-serif
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
-.wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem}
-nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff}
-nav .wrap{display:flex;gap:1.2rem;align-items:center;height:52px}
-nav b{margin-right:auto;font-size:1.05rem}
-nav a{color:#d9ece1;text-decoration:none;font-size:.95rem}
-nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
-header.hero{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:3rem 0 2.6rem}
-h1{margin:0 0 .5rem;font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;letter-spacing:-.02em}
-.hero p{margin:0 0 1.2rem;max-width:50ch;color:#d9ece1;font-size:1.05rem}
-.btn{display:inline-block;padding:.6rem 1.2rem;border-radius:8px;background:var(--orange);color:#1c1000;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
-.btn.alt{background:transparent;color:#fff;border:1.5px solid #fff;margin-left:.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;left:-9999px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--green);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.5rem}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:var(--gold);font-style:normal;font-size:1.1rem}
+nav a.l{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted)}
+nav a.l:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:999px;background:var(--terra);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--terra-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.ghost:hover{background:var(--green);color:#fff}
 .btn[hidden]{display:none}
-h2{font-size:1.5rem;margin:2.2rem 0 .8rem}
-.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-.tools input[type=search]{flex:1 1 220px;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-.chips{display:flex;gap:.4rem;flex-wrap:wrap}
-.chips button{border:1.5px solid var(--green);background:transparent;color:var(--green);padding:.45rem 1rem;border-radius:99px;font:inherit;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--green);color:#fff}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.count{color:var(--muted);font-size:.92rem;margin:.8rem 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:.8rem}
-.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.item:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(31,90,65,.12)}
-.photo{height:130px;display:grid;place-items:center;font-size:3.2rem;background:#e3ebe4}
-.photo.Minuman{background:#fde9d2}
-.photo img{width:100%;height:100%;object-fit:cover}
-.body{padding:.8rem .95rem 1rem}
-.body h3{margin:0;font-size:1.08rem}
-.kat{color:var(--muted);font-size:.88rem}
-.desc{color:var(--muted);font-size:.9rem;margin:.3rem 0 0}
-.harga{margin-top:.5rem;font-weight:700;color:var(--green)}
-.harga.pending{color:var(--muted);font-weight:400;font-style:italic}
-.empty{padding:2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;margin-top:1rem}
-.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem}
-.info dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.4rem}
-.info dt{font-weight:600}.info dd{margin:0;color:var(--muted)}
-.info .act{margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap}
-.info .act .btn{background:var(--green);color:#fff}
-.tentang p{max-width:65ch}
-footer{margin-top:3rem;padding:1.4rem;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(max-width:640px){nav a.l{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--green);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 400px at 85% -10%,rgba(233,180,76,.28),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(200,82,43,.35),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding-top:4.5rem;padding-bottom:4.5rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:1rem}
+h1{font-family:var(--serif);font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.04;margin:0 0 1.1rem;font-weight:700;letter-spacing:-.02em}
+.hero p.lead{font-size:1.1rem;color:#d6e6dc;max-width:46ch;margin:0 0 1.8rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn.ghost:hover{background:#fff;color:var(--green)}
+.hero-photo{aspect-ratio:4/5;border-radius:28px 28px 120px 28px;overflow:hidden;background:linear-gradient(145deg,#2c6a50,#143026);box-shadow:0 30px 60px rgba(0,0,0,.3);display:grid;place-items:center;position:relative}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-photo span{font-size:5rem;opacity:.9}
+.stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.stats div b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--gold);line-height:1}
+.stats div small{color:#b9d1c3;font-size:.85rem}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:3rem;padding-bottom:3rem}.hero-photo{display:none}}
+
+/* section */
+section{padding:4rem 0 1rem}
+.sh{margin-bottom:1.6rem}
+.sh .eyebrow{color:var(--terra)}
+h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);margin:0;line-height:1.1;color:var(--green-d)}
+.sh p{color:var(--muted);margin:.5rem 0 0;max-width:56ch}
+
+/* menu tools */
+.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:.5rem 1.1rem;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;transition:all .2s}
+.chips button:hover{border-color:var(--green)}
+.chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.search{position:relative;flex:0 1 280px;width:100%}
+.search input{width:100%;padding:.65rem 1rem .65rem 2.6rem;border:1.5px solid var(--line);border-radius:999px;font:inherit;background:var(--paper)}
+.search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;animation:up .5s both}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(35,32,27,.06),0 16px 36px rgba(35,32,27,.14)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#f0e4c9,#e7d3a8);display:grid;place-items:center;overflow:hidden}
+.ph.minum{background:linear-gradient(135deg,#f9dccb,#f2b99a)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.05)}
+.ph .ph-i{font-size:3.4rem}
+.ph .ph-t{position:absolute;bottom:.7rem;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(35,32,27,.45);font-weight:600}
+.tag{position:absolute;top:.8rem;left:.8rem;background:rgba(255,253,248,.92);color:var(--green);font-size:.75rem;font-weight:600;padding:.25rem .7rem;border-radius:999px;z-index:1}
+.cb{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.cb h3{font-family:var(--serif);font-size:1.3rem;margin:0;line-height:1.2;color:var(--green-d)}
+.cb .d{color:var(--muted);font-size:.92rem;margin:0}
+.vr{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px dashed var(--line)}
+.vr li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.vr li:last-child{border-bottom:0}
+.vr b{color:var(--terra);font-weight:700;white-space:nowrap}
+.vr .na{color:var(--muted);font-weight:400;font-style:italic}
+.price{margin-top:auto;padding-top:.6rem;font-size:1.25rem;font-weight:700;color:var(--terra)}
+.price.na{font-size:.95rem;font-weight:400;color:var(--muted);font-style:italic}
+.empty{padding:2.5rem;text-align:center;color:var(--muted);background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r)}
+
+/* info */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.ic{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;box-shadow:var(--shadow)}
+.ic svg{width:28px;height:28px;color:var(--terra);margin-bottom:.8rem}
+.ic h3{margin:0 0 .3rem;font-family:var(--serif);font-size:1.15rem;color:var(--green-d)}
+.ic p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.act{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+@media(max-width:820px){.info-grid{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.about p{color:var(--muted);margin:.8rem 0 0}
+.about-box{background:var(--green);color:#fff;border-radius:var(--r);padding:2rem;box-shadow:var(--shadow)}
+.about-box h3{font-family:var(--serif);margin:0 0 .6rem;color:var(--gold)}
+.about-box p{color:#d6e6dc;margin:.3rem 0}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+
+footer{margin-top:4rem;background:var(--green-d);color:#b9d1c3;padding:2rem 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{color:#fff}
+
 /* editor */
-#editor{display:none;background:#fff;border:2px solid var(--orange);border-radius:12px;padding:1rem 1.2rem;margin-top:1.5rem}
-body.edit #editor{display:block}
-#editor h2{margin-top:0}
-#editor label{display:block;font-weight:600;margin:.6rem 0 .2rem}
-#editor input,#editor select,#editor textarea{width:100%;padding:.45rem .6rem;border:1.5px solid var(--line);border-radius:6px;font:inherit}
-#editor .row{display:grid;grid-template-columns:2fr 1.2fr 1fr 2fr auto;gap:.4rem;margin-top:.4rem;align-items:center}
-#editor .row.head{font-weight:600;font-size:.85rem;color:var(--muted)}
-#editor textarea{min-height:140px;font-family:Consolas,monospace;font-size:.85rem}
-@media(max-width:640px){#editor .row{grid-template-columns:1fr 1fr}.btn.alt{margin:.5rem 0 0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#editor{display:none}
+body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra);padding:2rem 0 3rem;margin-top:3rem}
+#editor h2{font-size:1.7rem}
+#editor .note{background:#fff6e6;border:1px solid var(--gold);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}
+#editor label{display:block;font-weight:600;margin:.8rem 0 .25rem;font-size:.92rem}
+#editor input,#editor select{width:100%;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.erow{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 1.2rem}
+.eitem{border:1.5px solid var(--line);border-radius:14px;padding:1rem;margin-top:1rem;background:var(--cream)}
+.eitem .top{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:.6rem;align-items:end}
+.eitem .top label{margin-top:0}
+.slug{font-size:.82rem;color:var(--muted);margin:.5rem 0 0}
+.slug code{background:#fff;padding:.1rem .4rem;border-radius:6px}
+.vrow{display:grid;grid-template-columns:2fr 1fr auto;gap:.5rem;margin-top:.4rem}
+.small{padding:.35rem .8rem;font-size:.85rem;border-radius:8px}
+.del{background:#b3261e}.del:hover{background:#8f1d17}
+#out{width:100%;min-height:200px;font-family:Consolas,monospace;font-size:.82rem;padding:.8rem;border:1.5px solid var(--line);border-radius:10px;margin-top:.4rem}
+@media(max-width:700px){.erow{grid-template-columns:1fr}.eitem .top{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>🍽️ Kedai Pujasera</b><a href="#menu">Menu</a><a href="#info">Info</a><a href="#tentang">Tentang</a></div></nav>
-<header class="hero"><div class="wrap">
-<h1>Kedai Pujasera</h1>
-<p>Lihat menu, harga, dan informasi kedai kapan saja, dari ponsel maupun komputer.</p>
-<a class="btn" href="#menu">Lihat menu</a><a class="btn alt" id="wa" href="#info" hidden>Hubungi via WhatsApp</a>
-</div></header>
-<main class="wrap">
-<section id="menu" aria-labelledby="h-menu">
-<h2 id="h-menu">Menu</h2>
-<div class="tools">
-<input type="search" id="q" placeholder="Cari menu..." aria-label="Cari menu">
-<div class="chips" role="group" aria-label="Filter kategori">
-<button type="button" data-f="semua" aria-pressed="true">Semua</button>
-<button type="button" data-f="Makanan" aria-pressed="false">Makanan</button>
-<button type="button" data-f="Minuman" aria-pressed="false">Minuman</button>
+<a class="sr" href="#menu">Lompat ke menu</a>
+<nav><div class="wrap">
+<a class="brand" href="#top"><i>🍽</i>Kedai Pujasera</a>
+<a class="l" href="#menu">Menu</a><a class="l" href="#info">Informasi</a><a class="l" href="#tentang">Tentang</a>
+<a class="btn" id="wa-nav" href="#info" hidden>Pesan via WhatsApp</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<span class="eyebrow">Makanan &amp; Minuman</span>
+<h1>Pilih menu favoritmu, lihat harganya.</h1>
+<p class="lead">Daftar menu, harga, dan informasi Kedai Pujasera dalam satu halaman. Bisa dibuka kapan saja dari ponsel maupun komputer.</p>
+<div class="cta"><a class="btn" href="#menu">Lihat menu</a><a class="btn ghost" href="#info">Info kedai</a></div>
+<div class="stats" aria-label="Ringkasan"><div><b id="s-menu">0</b><small>Menu</small></div><div><b id="s-var">0</b><small>Pilihan varian</small></div><div><b id="s-kat">0</b><small>Kategori</small></div></div>
 </div>
+<div class="hero-photo" id="hero-photo" aria-hidden="true"><span>🍛</span></div>
+</div></header>
+
+<main>
+<section id="menu" aria-labelledby="h-menu"><div class="wrap">
+<div class="sh"><span class="eyebrow">Menu</span><h2 id="h-menu">Daftar menu</h2><p>Pilih kategori atau cari menu yang kamu mau. Harga bisa berbeda tiap varian.</p></div>
+<div class="tools">
+<div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Cari menu..." aria-label="Cari menu"></div>
 </div>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>Menu yang dicari tidak ditemukan.</div>
-</section>
+</div></section>
 
-<section id="info" aria-labelledby="h-info">
-<h2 id="h-info">Informasi kedai</h2>
-<div class="info">
-<dl>
-<dt>Alamat</dt><dd id="alamat"></dd>
-<dt>Jam buka</dt><dd id="jam"></dd>
-<dt>Kontak</dt><dd id="kontak"></dd>
-</dl>
-<div class="act"><a class="btn" id="peta" href="#" target="_blank" rel="noopener" hidden>Buka di peta</a></div>
+<section id="info" aria-labelledby="h-info"><div class="wrap">
+<div class="sh"><span class="eyebrow">Kunjungi kami</span><h2 id="h-info">Informasi kedai</h2></div>
+<div class="info-grid">
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Alamat</h3><p id="alamat"></p></div>
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Jam buka</h3><p id="jam"></p></div>
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><h3>Kontak</h3><p id="kontak"></p></div>
 </div>
-</section>
+<div class="act"><a class="btn" id="wa" href="#" target="_blank" rel="noopener" hidden>Hubungi via WhatsApp</a><a class="btn ghost" id="peta" href="#" target="_blank" rel="noopener" hidden>Buka di peta</a></div>
+</div></section>
 
-<section id="tentang" class="tentang" aria-labelledby="h-tentang">
-<h2 id="h-tentang">Tentang</h2>
-<p>Kedai Pujasera adalah UMKM yang menjual berbagai makanan dan minuman. Halaman ini dibuat sebagai tugas proyek Manajemen Proyek Perangkat Lunak oleh Kelompok 11, Teknik Informatika, Universitas Samudra, supaya pelanggan mudah mengetahui menu dan informasi kedai.</p>
-</section>
-
-<section id="editor" aria-labelledby="h-edit">
-<h2 id="h-edit">Mode ubah data (hanya tim)</h2>
-<p>Isi data dari pemilik kedai di bawah ini. Tampilan di atas ikut berubah langsung. Setelah selesai, klik <b>Hasilkan data</b>, salin teksnya, lalu tempel menggantikan blok <code>DATA</code> di berkas <code>index.html</code>.</p>
-<label for="e-alamat">Alamat</label><input id="e-alamat">
-<label for="e-jam">Jam buka</label><input id="e-jam" placeholder="contoh: Setiap hari 08.00–21.00">
-<label for="e-kontak">Nomor WhatsApp (format 62812...)</label><input id="e-kontak" inputmode="numeric">
-<label for="e-peta">Tautan peta (opsional)</label><input id="e-peta" placeholder="https://maps.app.goo.gl/...">
-<h3>Menu</h3>
-<div class="row head"><span>Nama</span><span>Kategori</span><span>Harga (Rp)</span><span>Keterangan</span><span></span></div>
-<div id="rows"></div>
-<p><button class="btn" type="button" id="add" style="background:var(--green);color:#fff">+ Tambah menu</button>
-<button class="btn" type="button" id="gen">Hasilkan data</button></p>
-<label for="out">Hasil (salin ke index.html)</label><textarea id="out" readonly></textarea>
-</section>
+<section id="tentang" aria-labelledby="h-tentang"><div class="wrap about">
+<div><span class="eyebrow" style="color:var(--terra)">Tentang</span><h2 id="h-tentang">Menu beragam, informasi mudah dicari</h2>
+<p>Kedai Pujasera adalah UMKM yang menjual berbagai makanan dan minuman. Halaman ini dibuat supaya pelanggan bisa melihat menu, varian, dan harga tanpa harus datang lebih dulu.</p></div>
+<div class="about-box"><h3>Proyek Kelompok 11</h3><p>Mata kuliah Manajemen Proyek Perangkat Lunak</p><p>Teknik Informatika, Fakultas Sains dan Teknologi</p><p>Universitas Samudra</p></div>
+</div></section>
 </main>
-<footer>Kelompok 11 · Manajemen Proyek Perangkat Lunak · Universitas Samudra</footer>
+
+<footer><div class="wrap"><span><b>Kedai Pujasera</b> · Menu dan informasi</span><span>Kelompok 11 · MPPL · Universitas Samudra</span></div></footer>
+
+<section id="editor" aria-labelledby="h-edit"><div class="wrap">
+<h2 id="h-edit">Mode ubah data (khusus tim)</h2>
+<div class="note"><b>Cara pakai:</b> isi data di bawah, tampilan di atas ikut berubah langsung. Klik <b>Hasilkan data</b>, salin teksnya, lalu tempel menggantikan blok <code>const DATA = {...};</code> di <code>index.html</code>. <b>Foto:</b> simpan di folder <code>foto/</code> dengan nama seperti yang tertulis di bawah tiap menu (contoh <code>nasi-goreng.jpg</code>). Foto utama halaman: <code>foto/hero.jpg</code>.</div>
+<div class="erow">
+<div><label for="e-alamat">Alamat</label><input id="e-alamat"></div>
+<div><label for="e-jam">Jam buka</label><input id="e-jam" placeholder="contoh: Setiap hari, 08.00–21.00"></div>
+<div><label for="e-kontak">WhatsApp (format 62812...)</label><input id="e-kontak" inputmode="numeric"></div>
+<div><label for="e-peta">Tautan peta (opsional)</label><input id="e-peta" placeholder="https://maps.app.goo.gl/..."></div>
+</div>
+<h3 style="margin:1.6rem 0 0">Menu</h3>
+<p style="color:var(--muted);margin:.2rem 0 0">Untuk menu dengan banyak pilihan (mis. jus atau nasi goreng), isi bagian <b>Varian</b> dan kosongkan kolom harga utama.</p>
+<datalist id="kats"><option>Makanan</option><option>Minuman</option></datalist>
+<div id="items"></div>
+<p style="margin-top:1.2rem"><button class="btn ghost" type="button" id="add">+ Tambah menu</button> <button class="btn" type="button" id="gen">Hasilkan data</button></p>
+<label for="out">Hasil (salin ke index.html)</label><textarea id="out" readonly></textarea>
+</div></section>
 
 <script>
-/* ===== DATA KEDAI: ubah hanya bagian ini (mitigasi risiko R09) =====
-   harga: null = belum dikonfirmasi pemilik. foto: nama berkas di folder foto/, mis. "es-teh.jpg" (opsional).
-   kontak: nomor WhatsApp format 62812xxxx (opsional). */
+/* ===== DATA KEDAI: ubah hanya bagian ini =====
+   harga: null = belum diisi. varian: daftar pilihan dengan harga masing-masing (kosongkan harga utama bila memakai varian).
+   foto: opsional. Bila kosong, otomatis mencari foto/<nama-menu>.jpg (mis. foto/nasi-goreng.jpg), lalu .png, lalu .jpeg.
+   kontak: nomor WhatsApp format 62812xxxx. */
 const DATA = {
-  kedai: { alamat: null, jam: null, kontak: null, peta: null },
+  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null },
   menu: [
-    { nama: "Nasi ayam caplak", kategori: "Makanan", ikon: "🍗", harga: null, ket: "", foto: null },
-    { nama: "Nasi goreng",      kategori: "Makanan", ikon: "🍛", harga: null, ket: "", foto: null },
-    { nama: "Jus",              kategori: "Minuman", ikon: "🍹", harga: null, ket: "", foto: null },
-    { nama: "Es teh",           kategori: "Minuman", ikon: "🍵", harga: null, ket: "", foto: null },
-    { nama: "Minuman sachet",   kategori: "Minuman", ikon: "🧃", harga: null, ket: "", foto: null }
+    { nama: "Nasi goreng", kategori: "Makanan", ikon: "🍛", ket: "", harga: null, foto: null, varian: [
+        { nama: "Original", harga: 10000 },
+        { nama: "Pakai telur", harga: 12000 },
+        { nama: "Pakai ayam", harga: 15000 } ] },
+    { nama: "Nasi ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: 12000, foto: null, varian: [] },
+    { nama: "Jus", kategori: "Minuman", ikon: "🍹", ket: "Aneka jus segar", harga: null, foto: null, varian: [
+        { nama: "Jus alpukat", harga: 5000 },
+        { nama: "Jus mangga", harga: 5000 },
+        { nama: "Jus jeruk", harga: 5000 },
+        { nama: "Jus jambu", harga: 5000 },
+        { nama: "Jus semangka", harga: 5000 },
+        { nama: "Jus buah naga", harga: 5000 } ] },
+    { nama: "Es teh", kategori: "Minuman", ikon: "🍵", ket: "", harga: 5000, foto: null, varian: [] },
+    { nama: "Minuman sachet", kategori: "Minuman", ikon: "🧃", ket: "", harga: 5000, foto: null, varian: [] }
   ]
 };
 /* ===== akhir DATA ===== */
 
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
-const IKON = {Makanan:"🍽️", Minuman:"🥤"};
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const isMinum = k => /minum/i.test(k||"");
 let kat = "semua";
+
+function fotoEl(m, ph){
+  const names = m.foto ? [m.foto] : ["jpg","png","jpeg","webp"].map(e => slug(m.nama)+"."+e);
+  let i = 0;
+  const im = new Image(); im.alt = m.nama; im.loading = "lazy";
+  im.onerror = () => { i++; if (i < names.length) im.src = "foto/" + names[i]; else im.remove(); };
+  im.src = "foto/" + names[0]; ph.appendChild(im);
+}
 
 function renderMenu(){
   const q = $("q").value.trim().toLowerCase();
-  const list = DATA.menu.filter(m => (kat==="semua"||m.kategori===kat) && (!q || m.nama.toLowerCase().includes(q) || (m.ket||"").toLowerCase().includes(q)));
+  const list = DATA.menu.filter(m => m.nama && (kat==="semua" || m.kategori===kat) &&
+    (!q || (m.nama+" "+(m.ket||"")+" "+(m.varian||[]).map(v=>v.nama).join(" ")).toLowerCase().includes(q)));
   const g = $("grid"); g.innerHTML = "";
-  list.forEach(m => {
-    const el = document.createElement("article"); el.className = "item";
-    const ph = document.createElement("div"); ph.className = "photo " + m.kategori; ph.setAttribute("aria-hidden","true");
-    if (m.foto){ const im = new Image(); im.src = "foto/" + m.foto; im.alt = ""; im.loading = "lazy"; im.onerror = () => { ph.textContent = m.ikon || IKON[m.kategori]; }; ph.appendChild(im); }
-    else ph.textContent = m.ikon || IKON[m.kategori];
-    const b = document.createElement("div"); b.className = "body";
-    const h = document.createElement("h3"); h.textContent = m.nama;
-    const k = document.createElement("div"); k.className = "kat"; k.textContent = m.kategori;
-    b.append(h,k);
-    if (m.ket){ const d = document.createElement("p"); d.className = "desc"; d.textContent = m.ket; b.appendChild(d); }
-    const p = document.createElement("div"); p.className = "harga";
-    if (m.harga == null){ p.textContent = "Tanyakan harga"; p.classList.add("pending"); } else p.textContent = rp(m.harga);
-    b.appendChild(p); el.append(ph,b); g.appendChild(el);
+  list.forEach((m,i) => {
+    const c = document.createElement("article"); c.className = "card"; c.style.animationDelay = Math.min(i,8)*40 + "ms";
+    const ph = document.createElement("div"); ph.className = "ph" + (isMinum(m.kategori) ? " minum" : "");
+    const ic = document.createElement("span"); ic.className = "ph-i"; ic.setAttribute("aria-hidden","true"); ic.textContent = m.ikon || (isMinum(m.kategori) ? "🥤" : "🍽");
+    const pt = document.createElement("span"); pt.className = "ph-t"; pt.textContent = "Foto menyusul";
+    ph.append(ic,pt); fotoEl(m,ph);
+    const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = m.kategori; ph.appendChild(tg);
+    const b = document.createElement("div"); b.className = "cb";
+    const h = document.createElement("h3"); h.textContent = m.nama; b.appendChild(h);
+    if (m.ket){ const d = document.createElement("p"); d.className = "d"; d.textContent = m.ket; b.appendChild(d); }
+        const baris = (m.varian && m.varian.length) ? m.varian : [{ nama: "Harga", harga: m.harga }];
+    const ul = document.createElement("ul"); ul.className = "vr";
+    baris.forEach(v => { const li = document.createElement("li"); const n = document.createElement("span"); n.textContent = v.nama;
+      const p = document.createElement("b"); if (v.harga == null){ p.className = "na"; p.textContent = "Harga menyusul"; } else p.textContent = rp(v.harga);
+      li.append(n,p); ul.appendChild(li); });
+    b.appendChild(ul);
+    c.append(ph,b); g.appendChild(c);
   });
   $("count").textContent = list.length + " menu ditampilkan";
   $("empty").hidden = list.length > 0;
 }
 
+function renderChips(){
+  const kats = [...new Set(DATA.menu.filter(m=>m.nama).map(m=>m.kategori))];
+  if (kat !== "semua" && !kats.includes(kat)) kat = "semua";
+  const box = $("chips"); box.innerHTML = "";
+  ["semua",...kats].forEach(k => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = k === "semua" ? "Semua" : k;
+    b.setAttribute("aria-pressed", k === kat);
+    b.addEventListener("click", () => { kat = k; renderChips(); renderMenu(); });
+    box.appendChild(b);
+  });
+}
+
+function renderStats(){
+  const ms = DATA.menu.filter(m=>m.nama);
+  $("s-menu").textContent = ms.length;
+  $("s-var").textContent = ms.reduce((a,m)=>a+((m.varian&&m.varian.length)||0),0);
+  $("s-kat").textContent = new Set(ms.map(m=>m.kategori)).size;
+}
+
 function renderInfo(){
   const k = DATA.kedai, na = "Belum diisi";
-  $("alamat").textContent = k.alamat || na;
-  $("jam").textContent = k.jam || na;
-  $("kontak").textContent = k.kontak ? "+" + k.kontak : na;
-  const wa = $("wa");
-  if (k.kontak){ wa.href = "https://wa.me/" + k.kontak; wa.hidden = false; } else wa.hidden = true;
+  $("alamat").textContent = k.alamat || na; $("jam").textContent = k.jam || na; $("kontak").textContent = k.kontak ? "+" + k.kontak : na;
+  const link = k.kontak ? "https://wa.me/" + k.kontak : null;
+  [["wa",link],["wa-nav",link]].forEach(([id,h]) => { const a = $(id); if (h){ a.href = h; if (id==="wa-nav"){a.target="_blank";a.rel="noopener";} a.hidden = false; } else a.hidden = true; });
   const pt = $("peta");
   if (k.peta || k.alamat){ pt.href = k.peta || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(k.alamat)); pt.hidden = false; } else pt.hidden = true;
 }
 
-document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  kat = b.dataset.f; renderMenu();
-}));
-$("q").addEventListener("input", renderMenu);
+function heroFoto(){
+  const box = $("hero-photo"); let i = 0; const ex = ["jpg","png","jpeg","webp"];
+  const im = new Image(); im.alt = "";
+  im.onerror = () => { i++; if (i < ex.length) im.src = "foto/hero." + ex[i]; else im.remove(); };
+  im.src = "foto/hero." + ex[0]; box.appendChild(im);
+}
 
-/* ---- mode ubah data: buka dengan ?edit ---- */
+$("q").addEventListener("input", renderMenu);
+function renderAll(){ renderChips(); renderMenu(); renderStats(); renderInfo(); }
+
+/* ---- mode ubah data: buka dengan ?edit di ujung alamat ---- */
 if (new URLSearchParams(location.search).has("edit")){
   document.body.classList.add("edit");
-  const map = {alamat:"e-alamat", jam:"e-jam", kontak:"e-kontak", peta:"e-peta"};
-  Object.entries(map).forEach(([key,id]) => {
+  [["alamat","e-alamat"],["jam","e-jam"],["kontak","e-kontak"],["peta","e-peta"]].forEach(([key,id]) => {
     $(id).value = DATA.kedai[key] || "";
     $(id).addEventListener("input", () => { DATA.kedai[key] = $(id).value.trim() || null; renderInfo(); });
   });
-  const rows = $("rows");
-  function addRow(m){
-    m = m || {nama:"", kategori:"Makanan", ikon:"", harga:null, ket:"", foto:null};
-    const r = document.createElement("div"); r.className = "row"; r._m = m; DATA.menu.includes(m) || DATA.menu.push(m);
-    r.innerHTML = '<input aria-label="Nama menu"><select aria-label="Kategori"><option>Makanan</option><option>Minuman</option></select><input aria-label="Harga" inputmode="numeric"><input aria-label="Keterangan"><button type="button" class="btn" style="background:#b3261e;color:#fff;padding:.3rem .6rem" aria-label="Hapus">✕</button>';
-    const [n,s,h,k,x] = r.children;
-    n.value = m.nama; s.value = m.kategori; h.value = m.harga == null ? "" : m.harga; k.value = m.ket || "";
-    const upd = () => { m.nama = n.value.trim(); m.kategori = s.value; m.harga = h.value.trim() === "" ? null : Number(h.value.replace(/\D/g,"")); m.ket = k.value.trim(); renderMenu(); };
-    [n,s,h,k].forEach(e => e.addEventListener("input", upd));
-    x.addEventListener("click", () => { DATA.menu.splice(DATA.menu.indexOf(m),1); r.remove(); renderMenu(); });
-    rows.appendChild(r);
+  const items = $("items");
+  const num = v => { v = v.replace(/\D/g,""); return v === "" ? null : Number(v); };
+  function addItem(m){
+    m = m || { nama:"", kategori:"Makanan", ikon:"", ket:"", harga:null, foto:null, varian:[] };
+    if (!DATA.menu.includes(m)) DATA.menu.push(m);
+    m.varian = m.varian || [];
+    const box = document.createElement("div"); box.className = "eitem";
+    box.innerHTML = '<div class="top"><div><label>Nama menu</label><input class="n"></div><div><label>Kategori</label><input class="k" list="kats"></div><div><label>Harga utama (Rp)</label><input class="h" inputmode="numeric"></div><button type="button" class="btn del small">Hapus</button></div>' +
+      '<label>Keterangan (opsional)</label><input class="t"><p class="slug"></p><div class="vs"></div><button type="button" class="btn ghost small addv" style="margin-top:.6rem">+ Tambah varian</button>';
+    const n = box.querySelector(".n"), k = box.querySelector(".k"), h = box.querySelector(".h"), t = box.querySelector(".t"), sl = box.querySelector(".slug"), vs = box.querySelector(".vs");
+    n.value = m.nama; k.value = m.kategori; h.value = m.harga == null ? "" : m.harga; t.value = m.ket || "";
+    const upd = () => { m.nama = n.value.trim(); m.kategori = k.value.trim() || "Makanan"; m.harga = num(h.value); m.ket = t.value.trim();
+      sl.innerHTML = m.nama ? 'Nama berkas foto: <code>' + slug(m.nama) + '.jpg</code>' : ''; renderAll(); };
+    [n,k,h,t].forEach(e => e.addEventListener("input", upd));
+    function addV(v){
+      v = v || { nama:"", harga:null }; if (!m.varian.includes(v)) m.varian.push(v);
+      const r = document.createElement("div"); r.className = "vrow";
+      r.innerHTML = '<input class="vn" placeholder="Nama varian (mis. Pakai telur)"><input class="vh" inputmode="numeric" placeholder="Harga (Rp)"><button type="button" class="btn del small">✕</button>';
+      const vn = r.querySelector(".vn"), vh = r.querySelector(".vh");
+      vn.value = v.nama; vh.value = v.harga == null ? "" : v.harga;
+      const u = () => { v.nama = vn.value.trim(); v.harga = num(vh.value); renderAll(); };
+      vn.addEventListener("input", u); vh.addEventListener("input", u);
+      r.querySelector(".del").addEventListener("click", () => { m.varian.splice(m.varian.indexOf(v),1); r.remove(); renderAll(); });
+      vs.appendChild(r);
+    }
+    m.varian.slice().forEach(addV);
+    box.querySelector(".addv").addEventListener("click", () => { addV(); renderAll(); });
+    box.querySelector(".top .del").addEventListener("click", () => { DATA.menu.splice(DATA.menu.indexOf(m),1); box.remove(); renderAll(); });
+    sl.innerHTML = m.nama ? 'Nama berkas foto: <code>' + slug(m.nama) + '.jpg</code>' : '';
+    items.appendChild(box);
   }
-  DATA.menu.slice().forEach(addRow);
-  $("add").addEventListener("click", () => { addRow(); renderMenu(); });
+  DATA.menu.slice().forEach(addItem);
+  $("add").addEventListener("click", () => { addItem(); renderAll(); });
   $("gen").addEventListener("click", () => {
-    const clean = { kedai: DATA.kedai, menu: DATA.menu.filter(m => m.nama).map(m => ({nama:m.nama,kategori:m.kategori,ikon:m.ikon||"",harga:m.harga,ket:m.ket||"",foto:m.foto||null})) };
+    const clean = { kedai: DATA.kedai, menu: DATA.menu.filter(m => m.nama).map(m => ({ nama:m.nama, kategori:m.kategori, ikon:m.ikon||"", ket:m.ket||"", harga:m.harga, foto:m.foto||null, varian:(m.varian||[]).filter(v=>v.nama).map(v=>({nama:v.nama,harga:v.harga})) })) };
     $("out").value = "const DATA = " + JSON.stringify(clean, null, 2) + ";"; $("out").select();
   });
 }
-renderInfo(); renderMenu();
+heroFoto(); renderAll();
 </script>
 </body>
 </html>
