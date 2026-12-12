@@ -215,7 +215,7 @@ Klik tiap level untuk melihat isinya.
 
 > 🍽️ **Website Kedai Pujasera:** [klik di sini untuk membuka website](https://mppl01022026.github.io/Kelompok-11/produk-akhir/)
 
-> 🔎 **Versi interaktif:** buka **[halaman Gantt interaktif](https://mppl01022026.github.io/Kelompok-11/)**
+> 🔎 **Versi interaktif:** buka **[halaman Gantt interaktif](https://mppl01022026.github.io/Kelompok-11/jadwal/)**
 ### 🎯 Tenggat dan Tahap Tugas
 
 | Tahap | Isi | Tenggat | Status |
@@ -298,7 +298,8 @@ Klik tiap level untuk melihat isinya.
 ```text
 .
 ├── README.md
-├── index.html                 (Gantt interaktif, GitHub Pages)
+├── index.html                 (otomatis membuka website Kedai Pujasera)
+├── jadwal/index.html          (Gantt interaktif)
 ├── prototype/
 │   └── index.html             (prototipe halaman Kedai Pujasera v0.1)
 ├── assets/
