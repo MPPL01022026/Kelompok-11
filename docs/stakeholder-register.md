@@ -12,7 +12,7 @@ Stakeholder adalah pihak yang terlibat atau terdampak oleh proyek. Mendata merek
 |:-:|---|---|---|---|:-:|
 | 1 | Pemilik/pengelola Kedai Pujasera | Narasumber dan pemilik data usaha | Kedai lebih dikenal dan informasinya mudah diakses | Menu, harga, dan informasi kedai tampil benar dan sesuai keinginan | **Tinggi** |
 | 2 | Pelanggan | Pengguna utama versi digital | Mendapat informasi menu dan kedai dengan mudah | Menu, foto, harga, dan informasi kedai yang jelas dan mudah dilihat | **Sedang** |
-| 3 | Karyawan kedai `[ISI: konfirmasi ada/tidak]` | Pelaksana operasional kedai | Informasi kedai selaras dengan kondisi di lapangan | Informasi menu dan harga sama dengan yang ada di kedai | **Rendah** |
+| 3 | Karyawan kedai | Pelaksana operasional kedai | Informasi kedai selaras dengan kondisi di lapangan | Informasi menu dan harga sama dengan yang ada di kedai | **Rendah** |
 | 4 | Tim proyek (Kelompok 11) | Perencana dan pelaksana proyek | Menyelesaikan tugas proyek dengan baik | Pembagian tugas jelas, data kedai lengkap, kerja tim lancar | **Tinggi** |
 | 5 | Dosen pengampu | Pembimbing dan penilai tugas | Tugas sesuai ketentuan dan tujuan pembelajaran | Dokumen perencanaan lengkap, jelas, dan tepat waktu | **Tinggi** |
 
@@ -29,7 +29,7 @@ Pemetaan mengacu pada matriks pengaruh–kepentingan Mendelow (1981).
 
 | Stakeholder | Hal yang dikomunikasikan | Cara | Waktu |
 |---|---|---|---|
-| Pemilik/pengelola kedai | Kemajuan, konfirmasi menu, harga, dan rancangan | Bertemu langsung atau pesan singkat `[ISI: sesuaikan]` | Awal proyek, saat pengumpulan data, sebelum pengembangan, setelah pengujian |
+| Pemilik/pengelola kedai | Kemajuan, konfirmasi menu, harga, dan rancangan | Bertemu langsung atau pesan WhatsApp | Awal proyek, saat pengumpulan data, sebelum pengembangan, setelah pengujian |
 | Pelanggan | Masukan tentang tampilan dan kemudahan | Uji coba singkat atau kuesioner sederhana | Tahap pengujian |
 | Karyawan kedai | Menu dan harga yang berlaku di lapangan | Percakapan langsung | Tahap pengumpulan data |
 | Tim proyek | Pembagian tugas dan kemajuan | Grup pesan, pertemuan, dan GitHub | Rutin selama proyek |

@@ -10,15 +10,16 @@ Isi dari pengalaman nyata tim, hubungkan dengan [Risk Register](../tahap-2-proje
 
 | No | Hal | Alasan | Pertahankan di proyek berikutnya |
 | --- | --- | --- | --- |
-| 1 | Data kedai diminta ke pemilik sejak awal | Pemilik sudah memberi data sehingga pengembangan tidak tertahan (mitigasi R01 berhasil) | Minta data sejak minggu pertama |
-| 2 | Estimasi PERT dan pembagian tugas merata | Waktu dan manday sesuai rencana, beban kerja seimbang | Pakai lagi metode PERT dan RACI |
+| 1 | Kerangka halaman dibuat sebelum data masuk | Saat data pemilik datang (8 Des), website final selesai dalam 3 hari | Buat kerangka lebih dulu, isi data belakangan |
+| 2 | Estimasi PERT dan pembagian tugas merata | Manday sesuai estimasi tim, beban kerja dinilai merata | Pakai lagi metode PERT dan RACI |
 | 3 | Semua data terpusat di objek `DATA` | Harga dan info mudah diubah tanpa menyentuh tampilan (mitigasi R09) | Pisahkan data dari tampilan |
 
 ## 2. Yang Perlu Diperbaiki
 
 | No | Masalah | Penyebab | Pelajaran / saran | Risiko terkait |
 | --- | --- | --- | --- | :-: |
-| 1 | Tenggat tugas dari dosen berubah di tengah proyek | Jadwal baseline memakai tanggal awal | Beri ruang cadangan dan pantau pengumuman | R02 |
+| 1 | Data pemilik kedai terlambat sekitar 41 hari | Permintaan data tidak diberi tenggat dan tindak lanjut tertulis | Minta data sejak minggu pertama, beri tenggat, dan catat konfirmasi | R01 |
+| 1b | Tenggat tugas dari dosen berubah di tengah proyek | Jadwal baseline memakai tanggal awal | Beri ruang cadangan dan pantau pengumuman | R02 |
 | 2 | Bukti (tangkapan layar, tautan commit) dikumpulkan di akhir | Tidak dicatat sambil bekerja | Simpan bukti di `assets/` setiap selesai tugas | R11 |
 | 3 | Pengujian baru dilakukan di satu peramban | Waktu dan perangkat terbatas | Uji di minimal dua peramban dan satu ponsel nyata | R06 |
 
@@ -27,10 +28,10 @@ Isi dari pengalaman nyata tim, hubungkan dengan [Risk Register](../tahap-2-proje
 | Bidang | Pelajaran |
 | --- | --- |
 | Perencanaan dan estimasi | Estimasi tiga titik (PERT) cukup akurat; asumsi biaya perlu dicatat jelas |
-| Komunikasi dengan pemilik kedai | Permintaan data lebih awal dan jelas membuat pengumpulan lancar |
+| Komunikasi dengan pemilik kedai | Data lebih lancar bila ada tenggat dan catatan tertulis (rapat 2–6 juga tidak punya notulen) |
 | Kerja tim dan pembagian tugas | Peran jelas di RACI membuat beban merata |
-| Penggunaan Git dan GitHub | Branch dan pull request mencegah berkas saling menimpa; commit kecil dan sering |
-| Pengujian | Skenario tertulis membantu menemukan data yang belum terisi sebelum rilis |
+| Penggunaan Git dan GitHub | Tim langsung commit ke `main` tanpa pull request; cek struktur folder setelah unggah lewat web agar tidak bersarang |
+| Pengujian | Skenario tertulis membantu memeriksa data dan tampilan sebelum rilis; uji di lebih dari satu peramban |
 
 ## 4. Saran untuk Pengembangan Lanjutan
 

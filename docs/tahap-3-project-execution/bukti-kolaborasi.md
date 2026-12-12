@@ -4,40 +4,32 @@
 
 ---
 
-Bukti kolaborasi diambil langsung dari GitHub, bukan ditulis ulang. Alur kerja mengikuti [docs/git-github.md](../git-github.md) dan README: tiap pekerjaan dikerjakan di branch sendiri, lalu digabung lewat *pull request* yang ditinjau anggota lain.
+Angka diambil dari riwayat commit repositori pada 11 Desember 2026 (57 commit). Anda dapat memeriksanya langsung di [Commits](https://github.com/MPPL01022026/Kelompok-11/commits/main), [Contributors](https://github.com/MPPL01022026/Kelompok-11/graphs/contributors), dan [Pulse](https://github.com/MPPL01022026/Kelompok-11/pulse).
 
-## 1. Aturan yang Dipakai
+## 1. Aturan Rencana dan Praktik Nyata
 
-| Hal | Aturan |
-| --- | --- |
-| Nama branch | `kode-wbs/singkat`, contoh `5.2/kerangka-halaman`, `3.1/data-menu` |
-| Pesan commit | Kalimat perintah yang jelas, contoh `Tambah filter kategori menu` |
-| Pull request | Judul memuat kode WBS; minimal satu anggota lain meninjau sebelum digabung ke `main` |
-| Branch `main` | Hanya menerima hasil pull request |
-
-## 2. Daftar Bukti (diisi dari GitHub)
-
-| Bukti | Cara mengambil | Tautan/gambar |
+| Hal | Rencana ([git-github.md](../git-github.md)) | Praktik nyata |
 | --- | --- | --- |
-| Daftar anggota/collaborator | Settings → Collaborators | *isi: tangkapan layar di `assets/bukti/collaborators.png`* |
-| Riwayat commit per anggota | Tab Insights → Contributors, atau tab Commits | *isi: tangkapan layar* |
-| Pull request yang sudah ditinjau | Tab Pull requests → Closed | *isi: tautan PR* |
-| Grafik aktivitas | Insights → Pulse | *isi: tangkapan layar* |
+| Branch | Satu branch per pekerjaan | Semua langsung di `main` (hanya 1 branch) |
+| Pull request | Ditinjau anggota lain | Tidak dipakai (0 PR) |
+| Pesan commit | Kalimat perintah yang jelas | Sebagian besar sudah jelas |
 
-## 3. Rekap Kontribusi
+Alur branch dan pull request tidak dijalankan karena tim kecil dan sebagian anggota mengunggah lewat web GitHub. Ini dicatat sebagai pelajaran.
 
-| Anggota | Akun GitHub | Jumlah commit | Pull request dibuat | Pull request ditinjau |
-| --- | --- | :-: | :-: | :-: |
-| Andi Saputra | `Andi` | *isi* | *isi* | *isi* |
-| Muhammad Hafiz Akbar | `Apizzz2` | *isi* | *isi* | *isi* |
-| Arya Diansyah | `Aryajisung11` | *isi* | *isi* | *isi* |
-| Kharisa Ariyana | `Ica` | *isi* | *isi* | *isi* |
+## 2. Rekap Kontribusi
 
-*Angka diambil dari halaman Contributors pada hari pengumpulan, 31 Oktober 2026.*
+| Anggota | Akun GitHub | Jumlah commit | Pull request |
+| --- | --- | :-: | :-: |
+| Muhammad Hafiz Akbar | `Apizzz2` (21), `Hafiz` (8) | 29 | 0 |
+| Arya Diansyah | `Arya Diansyah` (16), `Aryajisung11` (1) | 17 | 0 |
+| Andi Saputra | `Andyganteng` | 6 | 0 |
+| Kharisa Ariyana | `Kharisa Ariyana` | 5 | 0 |
 
-## 4. Kesesuaian dengan Risk Register
+Jumlah commit tidak sepenuhnya mencerminkan beban kerja, karena sebagian pekerjaan (data, foto, penulisan dokumen) dilakukan di luar GitHub lalu diunggah oleh satu orang.
 
-| Risiko | Bukti pengendalian di GitHub |
+## 3. Kesesuaian dengan Risk Register
+
+| Risiko | Bukti di GitHub |
 | --- | --- |
-| R07 Konflik Git | Jumlah konflik penggabungan dan cara penyelesaiannya (isi bila ada) |
-| R11 Berkas hilang | Tidak ada pekerjaan yang belum di-push lebih dari 3 hari |
+| R07 Konflik Git | Tidak ada konflik penggabungan. Namun pada 8 Des beberapa folder terunggah di tempat yang salah (bersarang), lalu dirapikan oleh Arya pada 11 Des. |
+| R11 Berkas hilang | Seluruh berkas ada di repositori; tidak ada berkas hilang. |

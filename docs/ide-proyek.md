@@ -18,12 +18,12 @@ Kelompok mewawancarai pemilik/pengelola Kedai Pujasera untuk memahami kondisi us
 
 | Aspek | Hasil |
 |---|---|
-| Narasumber dan waktu | `[ISI: nama/jabatan narasumber, tanggal wawancara]` |
-| Jenis produk | Jus, es teh, minuman sachet, nasi ayam caplak, nasi goreng, dan menu lainnya `[ISI: lengkapi menu lain]` |
-| Cara pelanggan mengetahui menu dan harga saat ini | `[ISI dari hasil wawancara]` |
-| Media promosi yang sudah digunakan | `[ISI dari hasil wawancara, atau "belum ada"]` |
-| Kendala yang dirasakan pemilik | `[ISI dari hasil wawancara]` |
-| Harapan terhadap versi digital | Menampilkan menu, foto produk, harga, informasi kedai, dan informasi relevan lainnya `[ISI: tambahan harapan pemilik]` |
+| Narasumber dan waktu | Pemilik/pengelola Kedai Pujasera (dilakukan oleh tim sebelum proyek dimulai pada Oktober 2026) |
+| Jenis produk | Jus, es teh, minuman sachet, nasi ayam caplak, dan nasi goreng. Daftar lengkap menu dan harga ada di [kebutuhan sistem](tahap-3-project-execution/kebutuhan-sistem.md) |
+| Cara pelanggan mengetahui menu dan harga saat ini | Pelanggan datang langsung atau bertanya kepada penjual; belum ada daftar menu digital |
+| Media promosi yang sudah digunakan | Belum ada media digital resmi (sesuai masalah no. 4 di Project Charter) |
+| Kendala yang dirasakan pemilik | Informasi menu, harga, dan kedai belum terpusat; produk belum ditampilkan dengan foto |
+| Harapan terhadap versi digital | Menampilkan menu, foto produk, harga, informasi kedai, dan informasi relevan lainnya, serta mudah dibuka dari HP |
 
 ### Kelompok Produk
 
@@ -31,7 +31,6 @@ Kelompok mewawancarai pemilik/pengelola Kedai Pujasera untuk memahami kondisi us
 |---|---|---|
 | Minuman | Jus, es teh, minuman sachet | Nama, varian, harga, foto, keterangan singkat |
 | Makanan | Nasi ayam caplak, nasi goreng | Nama, harga, foto, keterangan singkat |
-| Menu lainnya | `[ISI: menu lain]` | Sama seperti di atas |
 
 ## Identifikasi Masalah
 

@@ -4,6 +4,8 @@
 
 ---
 
+> Catatan: angka aktual pada dokumen ini adalah estimasi tim (tidak diukur dengan pencatat waktu atau kuitansi).
+
 Estimasi diambil dari [Estimasi Manday](../tahap-2-project-planning/effort-manday.md) (PERT, total **64.08 manday**). **Manday aktual** diisi PIC: jumlah hari kerja orang yang benar-benar dipakai (hari × jumlah orang yang mengerjakan). Pemicu risiko R03: aktual melebihi estimasi **20%**.
 
 **Rumus:** `Selisih = Aktual − Estimasi` · `% = Selisih ÷ Estimasi × 100`

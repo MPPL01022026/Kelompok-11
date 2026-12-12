@@ -40,4 +40,12 @@ Per **21 Oktober 2026** kelompok sudah memiliki kerangka halaman web Kedai Pujas
 | 2–9 Nov | Pengembangan tampilan penuh (5.2) |
 | 10–13 Nov | Pemasukan foto dan konten final (5.3) |
 
-*Catat setiap pembaruan di tabel ini beserta tautan commit-nya.*
+## 5. Realisasi
+
+| Tanggal | Yang terjadi |
+| --- | --- |
+| 22 Okt | Prototipe v0.1 diunggah |
+| 8 Des | Data menu, harga, dan info dari pemilik dimasukkan; website final diunggah |
+| 11 Des | Struktur folder dirapikan; website final di [produk-akhir](../../produk-akhir/index.html) |
+
+Rencana 28 Okt–13 Nov di atas mundur karena data pemilik baru masuk 8 Des. Semua yang tercantum di bagian "Yang Belum Ada" sudah terisi, kecuali foto asli kedai.

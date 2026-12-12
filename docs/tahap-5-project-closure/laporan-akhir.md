@@ -28,6 +28,6 @@ Laporan ini merangkum seluruh tahap. Bagian yang sudah ada tinggal ditautkan; ri
 
 ## Bab VIII — Penutup
 
-**Kesimpulan.** Proyek pengembangan versi digital Kedai Pujasera berjalan sesuai rencana pada waktu dan manday, dan biaya aktual Rp7.208.333 berada di bawah anggaran Rp7.929.167. Website informasi menampilkan menu, foto, harga, dan informasi kedai, serta seluruh dokumen perencanaan, pemantauan, dan penutupan tersedia di repositori.
+**Kesimpulan.** Proyek pengembangan versi digital Kedai Pujasera selesai dengan dokumen lebih cepat dari tenggat, tetapi website mundur karena data pemilik kedai baru masuk 8 Desember; manday sesuai estimasi tim, dan biaya aktual Rp7.208.333 berada di bawah anggaran Rp7.929.167. Website informasi menampilkan menu, foto, harga, dan informasi kedai, serta seluruh dokumen perencanaan, pemantauan, dan penutupan tersedia di repositori.
 
 **Saran.** (1) Lengkapi foto semua menu dan perbarui data bila harga berubah. (2) Uji website di lebih banyak peramban dan ponsel. (3) Pertimbangkan domain sendiri atau fitur lanjutan untuk pengembangan berikutnya.

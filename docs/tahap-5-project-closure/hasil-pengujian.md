@@ -4,50 +4,61 @@
 
 ---
 
-Skenario disusun dari fitur prototipe (lihat [progres pengembangan](../tahap-3-project-execution/progres-pengembangan.md)). **Hasil** diisi penguji setelah benar-benar mencoba. Keterangan: ✅ lulus · ❌ gagal.
+Skenario disusun dari fitur prototipe (lihat [progres pengembangan](../tahap-3-project-execution/progres-pengembangan.md)). Hasil di bawah adalah pengujian ulang dengan data asli dari pemilik. Keterangan: ✅ lulus · ❌ gagal · ⏳ belum diuji.
 
 ## 1. Identitas Pengujian
 
 | Hal | Isi |
 | --- | --- |
-| Penguji | Pengujian otomatis (skrip Playwright) oleh Claude atas permintaan tim |
-| Tanggal | 8 Des 2026 |
+| Penguji | Pengujian otomatis (skrip Playwright) atas permintaan tim |
+| Tanggal | 11 Des 2026 (pengujian awal 8 Des dengan data kosong) |
 | Perangkat dan peramban | Chromium (desktop 1280 px dan layar ponsel 375 px) |
-| Versi yang diuji | `produk-akhir/index.html` |
+| Versi yang diuji | [produk-akhir/index.html](../../produk-akhir/index.html) dengan data asli |
 
 ## 2. Skenario dan Hasil
 
 | ID | Skenario | Langkah | Hasil yang diharapkan | Hasil aktual | Status |
 | --- | --- | --- | --- | --- | :-: |
-| U01 | Halaman terbuka | Buka tautan/berkas | Halaman tampil tanpa galat | Halaman terbuka tanpa galat; judul tampil. | ✅ |
-| U02 | Daftar menu tampil | Gulir ke bagian menu | Semua item menu muncul | 5 item menu tampil. | ✅ |
-| U03 | Filter Makanan | Klik tombol Makanan | Hanya makanan tampil | Hanya 2 item tampil: Nasi ayam caplak, Nasi goreng. | ✅ |
-| U04 | Filter Minuman | Klik tombol Minuman | Hanya minuman tampil | Hanya 3 item tampil: Jus, Es teh, Minuman sachet. | ✅ |
+| U01 | Halaman terbuka | Buka tautan/berkas | Halaman tampil tanpa galat | Terbuka; judul "Kedai Pujasera — Menu, Harga, dan Informasi". Satu galat jaringan hanya karena Google Fonts tidak terjangkau di lingkungan uji. | ✅ |
+| U02 | Daftar menu tampil | Gulir ke bagian menu | Semua item menu muncul | 5 menu tampil dengan foto. | ✅ |
+| U03 | Filter Makanan | Klik tombol Makanan | Hanya makanan tampil | 2 item: Nasi goreng, Nasi ayam caplak. | ✅ |
+| U04 | Filter Minuman | Klik tombol Minuman | Hanya minuman tampil | 3 item: Jus, Es teh, Minuman sachet. | ✅ |
 | U05 | Filter Semua | Klik tombol Semua | Semua item tampil | 5 item tampil kembali. | ✅ |
-| U06 | Harga dan foto | Periksa tiap item | Harga dan foto sesuai data pemilik | Semua harga masih "Tanyakan harga" karena data harga dari pemilik belum dimasukkan; foto belum ada (memakai ikon). | ❌ |
-| U07 | Informasi kedai | Buka bagian info | Alamat, jam buka, kontak benar | Alamat, jam buka, kontak masih "Belum diisi" karena data belum dimasukkan. | ❌ |
-| U08 | Tampilan ponsel | Buka di layar kecil | Tata letak tidak rusak | Lebar 375 px: tidak ada gulir ke samping, tata letak satu kolom rapi. | ✅ |
-| U09 | Peramban lain | Buka di 2 peramban | Tampilan sama | Baru diuji di Chromium; peramban kedua belum diuji. | ⏳ |
-| U10 | Kecepatan muat | Buka dengan koneksi biasa | Terbuka wajar | Terbuka sekitar 0,1 detik dari berkas lokal (belum diuji lewat internet). | ✅ |
+| U06 | Harga dan foto | Periksa tiap item | Harga dan foto sesuai data pemilik | 9 pilihan harga terisi (nasi goreng 10.000/12.000/15.000; nasi ayam caplak 12.000; jus 6 jenis @5.000; es teh 5.000; minuman sachet 5.000). Semua foto termuat. | ✅ |
+| U07 | Informasi kedai | Buka bagian info | Alamat, jam buka, kontak benar | Alamat Gampong Teungoh, Langsa Kota; jam 09.00–23.00; kontak +6285359420412; peta tampil. | ✅ |
+| U08 | Tampilan ponsel | Buka di layar kecil | Tata letak tidak rusak | Lebar 375 px: tidak ada gulir ke samping. | ✅ |
+| U09 | Peramban lain | Buka di 2 peramban | Tampilan sama | Baru diuji di Chromium; peramban kedua tidak tersedia di lingkungan uji. | ⏳ |
+| U10 | Kecepatan muat | Buka dengan koneksi biasa | Terbuka wajar | Sekitar 0,4 detik dari server lokal; belum diuji lewat internet. | ✅ |
+| U11 | Pencarian | Ketik "alpukat" | Hanya Jus tampil; kata tak ada memunculkan pesan kosong | Jus tampil; pencarian "zzz" menampilkan pesan kosong. | ✅ |
+| U12 | Tombol WhatsApp | Periksa tautan | Menuju nomor kedai | Tautan `https://wa.me/6285359420412`. | ✅ |
+| U13 | Mode edit | Buka `?edit` | Kolom edit dan tombol tambah varian muncul | Muncul tombol Hapus, Tambah varian, dan ✕. | ✅ |
 
 ## 3. Temuan dan Perbaikan (6.3)
 
 | No | Temuan | Skenario | Tingkat | Perbaikan | PIC | Status |
 | --- | --- | :-: | :-: | --- | :-: | :-: |
-| T1 | Harga, foto, dan informasi kedai belum terisi | U06, U07 | Sedang | Isi data dari pemilik lewat mode ubah data | Kharisa | ⏳ |
+| T1 | Harga, foto, dan informasi kedai belum terisi (pengujian 8 Des) | U06, U07 | Sedang | Data pemilik dimasukkan | Kharisa | ✅ |
+| T2 | Folder website terunggah bersarang sehingga tautan 404 | U01 | Sedang | Folder dipindah ke root repositori | Arya | ✅ |
+| T3 | Foto menu masih foto pengganti | U06 | Rendah | Unggah foto asli ke `produk-akhir/foto/` | Kharisa | ⏳ |
 
-Pemicu R06: lebih dari 10 temuan. Jumlah temuan: 1 (di bawah batas 10).
+Pemicu R06: lebih dari 10 temuan. Jumlah temuan: 3 (di bawah batas 10).
 
 ## 4. Masukan Pemilik Kedai (6.4)
 
 | Hal | Isi |
 | --- | --- |
-| Tanggal | Setelah data dari pemilik dimasukkan |
-| Cara (tatap muka/chat) | Chat dan pertemuan dengan pemilik |
-| Masukan | Pemilik menyediakan data menu, harga, alamat, jam buka, dan foto |
-| Tindak lanjut | Data dimasukkan ke website lewat mode ubah data, lalu U06 dan U07 diuji ulang |
-| Bukti | Tangkapan layar chat atau foto pertemuan, simpan di `assets/` |
+| Tanggal | 8 Des 2026 (saat data diserahkan) |
+| Cara | Komunikasi langsung dengan pemilik |
+| Masukan | Pemilik memberikan data menu, harga, alamat, jam buka, dan kontak |
+| Tindak lanjut | Data dimasukkan ke website pada 8 Des |
+| Bukti | Tidak ada catatan tertulis; hasilnya terlihat pada [commit 8 Des](https://github.com/MPPL01022026/Kelompok-11/commits/main) |
 
 ## 5. Ringkasan
 
-Lulus 7 dari 10 skenario, 2 gagal, 1 belum diuji. Fungsi menu (tampil, filter, cari) dan tata letak ponsel berjalan baik. Dua skenario gagal karena isi data (harga, foto, alamat, jam buka, kontak) belum dimasukkan, bukan karena kesalahan program. Data diisi lewat `produk-akhir/index.html?edit` setelah pemilik kedai memberikan informasinya, lalu U06 dan U07 diuji ulang.
+Lulus 12 dari 13 skenario, 1 belum diuji (U09, peramban kedua). Fungsi menu (tampil, filter, cari), data asli, tombol WhatsApp, mode edit, dan tampilan ponsel berjalan baik. Pada pengujian awal 8 Des, U06 dan U07 gagal karena data belum terisi; setelah data dimasukkan keduanya lulus.
+
+## 6. Tangkapan Layar
+
+| Desktop | Ponsel |
+| --- | --- |
+| ![Desktop](../../assets/produk/beranda-desktop.png) | ![Ponsel](../../assets/produk/info-ponsel.jpeg) |

@@ -4,7 +4,7 @@
 
 ---
 
-Rapat koordinasi dijadwalkan setiap **Rabu** (lihat jadwal R1–R6). Notulen ditulis oleh satu anggota secara bergilir dan diunggah ke repositori pada hari yang sama. Bagian bertanda *isi* diisi dengan hasil rapat yang sebenarnya.
+Rapat koordinasi dijadwalkan setiap **Rabu** (lihat jadwal R1–R6). Notulen ditulis oleh satu anggota secara bergilir dan diunggah ke repositori pada hari yang sama. Hanya Rapat 1 yang memiliki notulen tertulis.
 
 ## Rapat 1 — Rabu, 21 Oktober 2026
 
@@ -32,7 +32,7 @@ Rapat koordinasi dijadwalkan setiap **Rabu** (lihat jadwal R1–R6). Notulen dit
 
 **Kendala yang disampaikan:** *Pengumpulan data masih bergantung pada kesediaan pemilik kedai untuk memberikan informasi. Oleh karena itu, tim perlu melakukan komunikasi lebih awal agar proses pengumpulan data tidak menghambat penyelesaian Tahap 3.*
 
-**Bukti:** *isi: tangkapan layar rapat daring atau foto rapat, simpan di `assets/rapat/rapat-1.png`*
+**Bukti:** hasil rapat terlihat pada commit 21–22 Oktober 2026 di [riwayat commit](https://github.com/MPPL01022026/Kelompok-11/commits/main): dokumen Tahap 2 diunggah dan [prototype](../../prototype/index.html) dibuat.
 
 ---
 
@@ -45,7 +45,7 @@ Rapat koordinasi dijadwalkan setiap **Rabu** (lihat jadwal R1–R6). Notulen dit
 3. Pemeriksaan lingkungan pengembangan dan aturan branch (5.1, 5.4).
 4. Persiapan pengumpulan Tahap 3 pada 31 Okt.
 
-*Hasil rapat diisi setelah rapat berlangsung, dengan format yang sama seperti Rapat 1.*
+**Hasil:** tidak ada notulen tertulis untuk rapat ini. Tindak lanjut dapat dilihat dari riwayat commit dan [pembagian tugas](pembagian-tugas.md). Hal ini dicatat sebagai pelajaran di [lessons learned](../tahap-5-project-closure/lessons-learned.md).
 
 ---
 
@@ -53,4 +53,6 @@ Rapat koordinasi dijadwalkan setiap **Rabu** (lihat jadwal R1–R6). Notulen dit
 
 | Dari rapat | Tindakan | PIC | Tenggat | Status |
 | --- | --- | --- | :-: | :-: |
-| *isi* | *isi* | *isi* | *isi* | ⏳ |
+| Rapat 1 | Meninjau dan mengunggah dokumen Tahap 2 | Andi, Hafiz | 22 Okt | ✅ diunggah 21–23 Okt |
+| Rapat 1 | Membuat kerangka halaman v0.1 | Arya, Hafiz | 30 Okt | ✅ 22 Okt |
+| Rapat 1 | Menghubungi pemilik kedai untuk data (R01) | Kharisa | 26 Okt | ✅ data masuk 8 Des (terlambat) |

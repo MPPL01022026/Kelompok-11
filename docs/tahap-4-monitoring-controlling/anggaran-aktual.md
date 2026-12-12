@@ -4,6 +4,8 @@
 
 ---
 
+> Catatan: angka aktual pada dokumen ini adalah estimasi tim (tidak diukur dengan pencatat waktu atau kuitansi).
+
 Baseline dari [Estimasi Biaya](../tahap-2-project-planning/estimasi-biaya.md): **Rp7.929.167** (tunai Rp800.000 + nilai tenaga kerja nonkas Rp6.408.333 + cadangan 10%). Biaya aktual diisi dari bukti nyata (struk, riwayat transfer, atau pengakuan anggota). Tenaga kerja dihitung dari manday aktual × Rp100.000.
 
 **Rumus:** `Selisih = Aktual − Anggaran` (positif = melebihi anggaran).
