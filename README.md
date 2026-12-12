@@ -285,12 +285,12 @@ Klik tiap level untuk melihat isinya.
 | 8 | [Estimasi Manday](docs/tahap-2-project-planning/effort-manday.md) | Usaha per aktivitas (PERT) | ✅ |
 | 9 | [Estimasi Biaya](docs/tahap-2-project-planning/estimasi-biaya.md) | Tenaga kerja, perangkat, overhead, cadangan | ✅ |
 | 10 | [Risk Register](docs/tahap-2-project-planning/risk-register.md) | Risiko, skor, dan mitigasi | ✅ |
-| 11 | [Pembagian Tugas](docs/tahap-3-project-execution/pembagian-tugas.md) | Pekerjaan, PIC, status, bukti | 🔄 |
-| 12 | [Progres Pengembangan](docs/tahap-3-project-execution/progres-pengembangan.md) | Kondisi prototipe, yang belum ada, rencana | 🔄 |
-| 13 | [Catatan Rapat](docs/tahap-3-project-execution/catatan-rapat.md) | Notulen rapat mingguan dan tindak lanjut | 🔄 |
-| 14 | [Bukti Kolaborasi](docs/tahap-3-project-execution/bukti-kolaborasi.md) | Aturan, tautan, dan rekap kontribusi GitHub | 🔄 |
-| 15 | [Rekap Waktu, Manday, Anggaran](docs/tahap-4-monitoring-controlling/README.md) | Rencana vs realisasi, masalah, tindakan korektif | 🔄 |
-| 16 | [Project Closure](docs/tahap-5-project-closure/README.md) | Produk akhir, pengujian, evaluasi, lessons learned, presentasi | ⏳ |
+| 11 | [Pembagian Tugas](docs/tahap-3-project-execution/pembagian-tugas.md) | Pekerjaan, PIC, status, bukti | ✅ |
+| 12 | [Progres Pengembangan](docs/tahap-3-project-execution/progres-pengembangan.md) | Kondisi prototipe, yang belum ada, rencana | ✅ |
+| 13 | [Catatan Rapat](docs/tahap-3-project-execution/catatan-rapat.md) | Notulen rapat mingguan dan tindak lanjut | ✅ |
+| 14 | [Bukti Kolaborasi](docs/tahap-3-project-execution/bukti-kolaborasi.md) | Aturan, tautan, dan rekap kontribusi GitHub | ✅ |
+| 15 | [Rekap Waktu, Manday, Anggaran](docs/tahap-4-monitoring-controlling/README.md) | Rencana vs realisasi, masalah, tindakan korektif | ✅ |
+| 16 | [Project Closure](docs/tahap-5-project-closure/README.md) | Produk akhir, pengujian, evaluasi, lessons learned, presentasi | ✅ |
 
 <details>
 <summary><b>📁 Struktur repositori</b></summary>
