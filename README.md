@@ -11,14 +11,14 @@
 [![Dokumen](https://img.shields.io/badge/DOKUMEN-29b6f6?style=for-the-badge)](#dokumen)
 [![Cara Main](https://img.shields.io/badge/CARA%20MAIN-0288d1?style=for-the-badge)](#cara-main)
 
-![Status](https://img.shields.io/badge/status-tahap%20monitoring-1565c0?style=flat-square)
+![Status](https://img.shields.io/badge/status-proyek%20selesai-2e7d32?style=flat-square)
 ![Kelompok](https://img.shields.io/badge/kelompok-11-0288d1?style=flat-square)
 ![Prodi](https://img.shields.io/badge/Teknik%20Informatika-Universitas%20Samudra-00b4ff?style=flat-square)
 ![Matkul](https://img.shields.io/badge/MPPL-Manajemen%20Proyek%20Perangkat%20Lunak-0d47a1?style=flat-square)
 
-<a href="https://mppl01022026.github.io/Kelompok-11/web%20pujasera/produk-akhir/"><img src="https://img.shields.io/badge/%F0%9F%8D%BD%EF%B8%8F%20BUKA%20WEBSITE%20KEDAI%20PUJASERA-c8522b?style=for-the-badge" alt="Buka website Kedai Pujasera"></a>
+<a href="https://mppl01022026.github.io/Kelompok-11/produk-akhir/"><img src="https://img.shields.io/badge/%F0%9F%8D%BD%EF%B8%8F%20BUKA%20WEBSITE%20KEDAI%20PUJASERA-c8522b?style=for-the-badge" alt="Buka website Kedai Pujasera"></a>
 
-**Merencanakan versi digital UMKM Kedai Pujasera: menu, foto produk, harga, dan informasi kedai dalam satu website.**
+**Membuat versi digital UMKM Kedai Pujasera: menu, foto produk, harga, dan informasi kedai dalam satu website.**
 
 </div>
 
@@ -29,11 +29,11 @@
 
 > 🎯 **MISI:** membuat versi digital Kedai Pujasera supaya pelanggan bisa melihat menu, foto, harga, dan info kedai kapan saja.
 > 🕹️ **PEMAIN:** Kelompok 11, 4 orang.
-> 🏁 **TAHAP TUGAS SAAT INI:** Tahap 4 — Monitoring & Controlling (tenggat 26 Nov 2026), disusul Tahap 5 — Project Closure (3 Des 2026). Dokumen Tahap 2 dan 3 sudah ada di repositori; dokumen Tahap 4 dan 5 sedang diisi.
+> 🏁 **TAHAP TUGAS SAAT INI:** Tahap 5 — Project Closure (tenggat 3 Des 2026). Semua dokumen Tahap 2–5 dan website final sudah ada di repositori.
 
 Kedai Pujasera adalah UMKM yang menjual berbagai makanan dan minuman. Karena pilihan menunya beragam, kedai ini membutuhkan cara yang baik untuk memperkenalkan menu dan informasi usahanya kepada pelanggan.
 
-Proyek ini adalah tugas kelompok dengan studi kasus Kedai Pujasera. Kami berencana membuat **versi digital** kedai yang menampilkan menu, foto produk, harga, informasi kedai, dan informasi relevan lainnya. Repositori ini berisi seluruh tahapan proyek, dimulai dari dokumen perencanaan.
+Proyek ini adalah tugas kelompok dengan studi kasus Kedai Pujasera. Kami membuat **versi digital** kedai yang menampilkan menu, foto produk, harga, informasi kedai, dan informasi relevan lainnya. Repositori ini berisi seluruh tahapan proyek, dimulai dari dokumen perencanaan.
 
 | Kondisi | Kebutuhan | Solusi yang diusulkan |
 |---|---|---|
@@ -51,9 +51,21 @@ Proyek ini adalah tugas kelompok dengan studi kasus Kedai Pujasera. Kami berenca
 | 🧃 Minuman sachet | Minuman |
 | 🍗 Nasi ayam caplak | Makanan |
 | 🍛 Nasi goreng | Makanan |
-| ➕ Menu lainnya | Menyusul |
 
 </details>
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<a id="website"></a>
+## 🍽️ Hasil Website
+
+[**Buka website Kedai Pujasera**](https://mppl01022026.github.io/Kelompok-11/produk-akhir/)
+
+| Beranda | Menu |
+|---|---|
+| ![Beranda](assets/produk/beranda-desktop.png) | ![Menu](assets/produk/menu-desktop.png) |
+
+<img src="assets/produk/info-ponsel.jpeg" alt="Tampilan ponsel" width="240">
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -80,7 +92,7 @@ Proyek ini adalah tugas kelompok dengan studi kasus Kedai Pujasera. Kami berenca
 ## 🗺️ Peta Level Proyek
 
 <div align="center">
-<img src="assets/levels.svg" alt="Peta level: 5 dari 7 tahap selesai, tahap 6 Pengujian sedang berjalan" width="100%">
+<img src="assets/levels.svg" alt="Peta level: semua 7 tahap selesai, proyek selesai" width="100%">
 </div>
 
 Klik tiap level untuk melihat isinya.
@@ -124,6 +136,8 @@ Klik tiap level untuk melihat isinya.
 - **3.2** Menentukan kebutuhan pengguna
 - **3.3** Menyusun kebutuhan fungsional dan nonfungsional
 
+📄 [Kebutuhan Sistem](docs/tahap-3-project-execution/kebutuhan-sistem.md)
+
 🧑‍🍳 Penanggung jawab: Kharisa Ariyana
 
 </details>
@@ -136,6 +150,8 @@ Klik tiap level untuk melihat isinya.
 - **4.1** Merancang struktur informasi/halaman
 - **4.2** Merancang tampilan (wireframe/mockup)
 - **4.3** Menentukan teknologi yang digunakan
+
+📄 [Perancangan Halaman](docs/tahap-3-project-execution/perancangan-halaman.md) · [Teknologi](docs/tahap-3-project-execution/teknologi-lingkungan.md)
 
 🧑‍🍳 Penanggung jawab: Arya Diansyah
 
@@ -154,7 +170,7 @@ Klik tiap level untuk melihat isinya.
 </details>
 
 <details>
-<summary><b>🔹 LEVEL 6 — Pengujian</b> &nbsp; ▶ sedang berjalan</summary>
+<summary><b>⭐ LEVEL 6 — Pengujian</b> &nbsp; ✅ selesai</summary>
 
 <br>
 
@@ -163,16 +179,20 @@ Klik tiap level untuk melihat isinya.
 - **6.3** Memperbaiki temuan (Kharisa)
 - **6.4** Meminta masukan dari pemilik kedai (Andi)
 
+📄 [Hasil Pengujian](docs/tahap-5-project-closure/hasil-pengujian.md)
+
 </details>
 
 <details>
-<summary><b>🔒 LEVEL 7 — Dokumentasi</b></summary>
+<summary><b>⭐ LEVEL 7 — Dokumentasi</b> &nbsp; ✅ selesai</summary>
 
 <br>
 
 - **7.1** Menyusun laporan proyek (Andi)
 - **7.2** Mendokumentasikan repositori dan cara penggunaan (Hafiz)
 - **7.3** Menyiapkan presentasi proyek (Kharisa)
+
+📄 [Laporan Akhir](docs/tahap-5-project-closure/laporan-akhir.md) · [Presentasi](docs/tahap-5-project-closure/presentasi-final.md)
 
 </details>
 
@@ -183,17 +203,17 @@ Klik tiap level untuk melihat isinya.
 - [x] Analisis kebutuhan
 - [x] Perancangan
 - [x] Pengembangan
-- [ ] Pengujian
-- [ ] Dokumentasi akhir
+- [x] Pengujian
+- [x] Dokumentasi akhir
 
 <a id="jadwal"></a>
-## 📅 Jadwal Proyek (Tahap 2 — Project Planning)
+## 📅 Jadwal Proyek
 
 <div align="center">
 <img src="assets/gantt.svg" alt="Gantt ringkas 9 tahapan proyek, 19 Oktober sampai 27 November 2026" width="100%">
 </div>
 
-> 🍽️ **Website Kedai Pujasera:** [klik di sini untuk membuka website](https://mppl01022026.github.io/Kelompok-11/web%20pujasera/produk-akhir/)
+> 🍽️ **Website Kedai Pujasera:** [klik di sini untuk membuka website](https://mppl01022026.github.io/Kelompok-11/produk-akhir/)
 
 > 🔎 **Versi interaktif:** buka **[halaman Gantt interaktif](https://mppl01022026.github.io/Kelompok-11/)**
 ### 🎯 Tenggat dan Tahap Tugas
@@ -202,9 +222,9 @@ Klik tiap level untuk melihat isinya.
 |:-:|---|:-:|:-:|
 | 1 | Penentuan ide, Project Charter, Stakeholder Register, WBS, Git dan GitHub | selesai | ✅ |
 | 2 | **Project Planning:** jadwal/Gantt, resource plan, manday, biaya, risk register | 24 Okt 2026 | ✅ |
-| 3 | **Project Execution:** pembagian tugas, progres, catatan rapat, bukti kolaborasi | 31 Okt 2026 | 🔄 |
-| 4 | **Monitoring & Controlling:** rencana vs realisasi (waktu, manday, biaya), masalah dan tindakan korektif | 26 Nov 2026 | 🔄 |
-| 5 | **Project Closure:** produk akhir, dokumentasi, evaluasi, lessons learned, presentasi | 3 Des 2026 | ⏳ |
+| 3 | **Project Execution:** pembagian tugas, kebutuhan, perancangan, teknologi, progres, rapat, bukti kolaborasi | 31 Okt 2026 | ✅ |
+| 4 | **Monitoring & Controlling:** rencana vs realisasi (waktu, manday, biaya), masalah dan tindakan korektif | 26 Nov 2026 | ✅ |
+| 5 | **Project Closure:** produk akhir, dokumentasi, evaluasi, lessons learned, presentasi | 3 Des 2026 | ✅ |
 
 ### 📦 Dokumen Tahap 2
 
@@ -221,6 +241,9 @@ Klik tiap level untuk melihat isinya.
 
 | Output | Dokumen |
 |---|---|
+| Data dan kebutuhan sistem | [Kebutuhan Sistem](docs/tahap-3-project-execution/kebutuhan-sistem.md) |
+| Struktur halaman dan wireframe | [Perancangan Halaman](docs/tahap-3-project-execution/perancangan-halaman.md) |
+| Teknologi dan lingkungan | [Teknologi dan Lingkungan](docs/tahap-3-project-execution/teknologi-lingkungan.md) |
 | Pembagian tugas dan bukti pelaksanaan | [Pembagian Tugas](docs/tahap-3-project-execution/pembagian-tugas.md) |
 | Progres pengembangan aplikasi/prototipe | [Progres Pengembangan](docs/tahap-3-project-execution/progres-pengembangan.md) · [Prototipe v0.1](prototype/index.html) |
 | Catatan rapat dan koordinasi tim | [Catatan Rapat](docs/tahap-3-project-execution/catatan-rapat.md) |
