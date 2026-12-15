@@ -415,7 +415,8 @@ $("only").addEventListener("change", renderAll);
 
 /* ---- stok live (Supabase) ---- */
 const SB = () => LIVE.url.replace(/\/$/,"");
-const H = tok => ({ apikey: LIVE.anonKey, Authorization: "Bearer " + (tok || LIVE.anonKey), "Content-Type": "application/json" });
+const H = tok => { const h = { apikey: LIVE.anonKey, "Content-Type": "application/json" };
+  if (tok) h.Authorization = "Bearer " + tok; else if (/^eyJ/.test(LIVE.anonKey)) h.Authorization = "Bearer " + LIVE.anonKey; return h; };
 function loadStok(){
   if (!LIVE.url) return Promise.resolve();
   return fetch(SB() + "/rest/v1/stok?select=kunci,habis,diperbarui", { headers: H(), cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(rows => {
