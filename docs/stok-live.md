@@ -40,11 +40,11 @@ Kunci anon memang boleh terlihat publik. Yang menjaga keamanan adalah kebijakan 
 
 ## C. Mengubah stok
 
-1. Buka `https://mppl01022026.github.io/Kelompok-11/produk-akhir/?kelola`
-2. Masuk di panel bawah dengan email dan kata sandi pengelola.
-3. Klik **Set habis** atau **Set tersedia** di samping tiap menu atau varian.
+1. Buka `https://mppl01022026.github.io/Kelompok-11/produk-akhir/admin/` (atau klik tulisan kecil **Admin** di footer website).
+2. Masuk dengan email dan kata sandi pengelola. Tekan Enter atau klik **Masuk**.
+3. Di dashboard, geser saklar tiap menu atau varian: hijau berarti tersedia, abu-abu berarti habis. Tersedia juga pencarian, filter "Habis", dan tombol **Set semua tersedia**.
 
-Bila Supabase belum diisi atau tidak bisa dihubungi, website memakai data statis di `index.html`.
+Pengunjung melihat perubahan dalam sekitar 10 detik. Halaman admin mengambil daftar menu dari `produk-akhir/index.html`, jadi menu baru yang ditambahkan di sana otomatis muncul di admin.
 
 ## D. Catatan
 
