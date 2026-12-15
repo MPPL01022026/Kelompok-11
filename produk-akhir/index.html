@@ -35,7 +35,8 @@ nav a.l:hover{color:var(--green)}
 .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
 .btn.ghost:hover{background:var(--green);color:#fff}
 .btn[hidden]{display:none}
-@media(max-width:640px){nav a.l{display:none}}
+@media(max-width:640px){nav a.l{display:none}.brand{font-size:1.1rem;white-space:nowrap}#wa-nav{white-space:nowrap;padding:.5rem .9rem;font-size:.88rem}#wa-nav .long{display:none}
+.tools{flex-direction:column;align-items:stretch}.search{flex:1 1 auto}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--green);color:#fff}
@@ -89,7 +90,7 @@ h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);margin:0;line-hei
 .cb h3{font-family:var(--serif);font-size:1.3rem;margin:0;line-height:1.2;color:var(--green-d)}
 .cb .d{color:var(--muted);font-size:.92rem;margin:0}
 .vr{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px dashed var(--line)}
-.vr li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.vr li{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
 .vr li:last-child{border-bottom:0}
 .vr b{color:var(--terra);font-weight:700;white-space:nowrap}
 .vr .na{color:var(--muted);font-weight:400;font-style:italic}
@@ -104,9 +105,15 @@ h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);margin:0;line-hei
 .badge-out{position:absolute;top:.8rem;right:.8rem;background:#b3361b;color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;z-index:1}
 .stok-info{color:var(--muted);font-size:.9rem;margin:.4rem 0 0}
 .only{display:flex;align-items:center;gap:.4rem;font-size:.92rem;color:var(--ink);cursor:pointer}
- .pesan{margin-left:.5rem;background:#25d366;color:#fff!important;border-radius:999px;font-size:.72rem;font-weight:700;padding:.15rem .65rem;text-decoration:none}
+ .ctl{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ctl .st{margin-left:0}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;margin-left:auto}
+.step button{width:30px;height:30px;border:0;background:transparent;font:inherit;font-size:1.1rem;font-weight:700;color:var(--green);cursor:pointer;border-radius:999px}
+.step button:active{background:var(--line)}
+.step .q{min-width:1.6rem;text-align:center;font-weight:700;font-size:.92rem}
+.pesan{margin-left:0;padding:.35rem 1rem!important;font-size:.82rem!important;background:#25d366;color:#fff!important;border-radius:999px;font-size:.72rem;font-weight:700;padding:.15rem .65rem;text-decoration:none}
 .pesan:hover{background:#1da851}
-.tgl{margin-left:.5rem;border:1.5px solid var(--terra);background:#fff;color:var(--terra);border-radius:999px;font:inherit;font-size:.72rem;font-weight:700;padding:.1rem .6rem;cursor:pointer}
+.tgl{margin-left:0;border:1.5px solid var(--terra);background:#fff;color:var(--terra);border-radius:999px;font:inherit;font-size:.72rem;font-weight:700;padding:.1rem .6rem;cursor:pointer}
 .tgl:hover{background:var(--terra);color:#fff}
 #kelola{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid var(--terra);padding:.8rem 1rem;z-index:50;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
 #kelola input{padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;min-width:0;flex:1 1 150px}
@@ -162,7 +169,7 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
 <nav><div class="wrap">
 <a class="brand" href="#top"><i>🍽</i>Kedai Pujasera</a>
 <a class="l" href="#menu">Menu</a><a class="l" href="#info">Informasi</a><a class="l" href="#tentang">Tentang</a>
-<a class="btn" id="wa-nav" href="#info" hidden>Pesan via WhatsApp</a>
+<a class="btn" id="wa-nav" href="#info" hidden><span class="long">Pesan via </span>WhatsApp</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -233,9 +240,9 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
    stok: tambahkan habis: true pada menu atau varian yang sedang habis (hapus bila sudah tersedia lagi). diperbarui: tanggal terakhir stok dicek.
    kontak: nomor WhatsApp format 62812xxxx. */
 const DATA = {
-  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285360187634", peta: null, diperbarui: "15 Des 2026" },
+  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null, diperbarui: "15 Des 2026" },
   menu: [
-    { nama: "Ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: null, foto: "nasi-ayam-caplak.jpg", varian: [
+    { nama: "Ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: null, foto: null, cadangan: "nasi-ayam-caplak.jpg", varian: [
         { nama: "Ayam saja", harga: 10000 },
         { nama: "Pakai nasi", harga: 12000 } ] },
     { nama: "Nasi soto", kategori: "Makanan", ikon: "🍜", ket: "", harga: 10000, foto: null, varian: [] },
@@ -244,17 +251,17 @@ const DATA = {
         { nama: "Pakai telur", harga: 12000 },
         { nama: "Pakai ayam", harga: 15000 } ] },
     { nama: "Sop buah", kategori: "Minuman", ikon: "🍧", ket: "", harga: 10000, foto: null, varian: [] },
-    { nama: "Jus alpukat", kategori: "Minuman", ikon: "🥑", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus mangga", kategori: "Minuman", ikon: "🥭", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus jeruk", kategori: "Minuman", ikon: "🍊", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus jambu", kategori: "Minuman", ikon: "🍈", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus semangka", kategori: "Minuman", ikon: "🍉", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus buah naga", kategori: "Minuman", ikon: "🐉", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus melon", kategori: "Minuman", ikon: "🍈", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus sirsak", kategori: "Minuman", ikon: "🍹", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus nanas", kategori: "Minuman", ikon: "🍍", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus wortel", kategori: "Minuman", ikon: "🥕", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
-    { nama: "Jus tomat", kategori: "Minuman", ikon: "🍅", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus alpukat", kategori: "Minuman", ikon: "🥑", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus mangga", kategori: "Minuman", ikon: "🥭", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus jeruk", kategori: "Minuman", ikon: "🍊", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus jambu", kategori: "Minuman", ikon: "🍈", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus semangka", kategori: "Minuman", ikon: "🍉", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus buah naga", kategori: "Minuman", ikon: "🐉", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus melon", kategori: "Minuman", ikon: "🍈", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus sirsak", kategori: "Minuman", ikon: "🍹", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus nanas", kategori: "Minuman", ikon: "🍍", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus wortel", kategori: "Minuman", ikon: "🥕", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
+    { nama: "Jus tomat", kategori: "Minuman", ikon: "🍅", ket: "", harga: 5000, foto: null, cadangan: "jus.jpg", varian: [] },
     { nama: "Es teh", kategori: "Minuman", ikon: "🍵", ket: "", harga: 5000, foto: null, varian: [] },
     { nama: "Coffee avocado", kategori: "Minuman", ikon: "☕", ket: "", harga: 7000, foto: null, varian: [] },
     { nama: "Teh hijau", kategori: "Minuman", ikon: "🍵", ket: "", harga: 5000, foto: null, varian: [] },
@@ -267,17 +274,18 @@ const DATA = {
 /* ===== STOK LIVE (Supabase) =====
    Isi dua nilai ini dari proyek Supabase (lihat docs/stok-live.md).
    Bila dikosongkan, website tetap jalan memakai data statis di atas. */
-const LIVE = { url: "https://urcjsbhwdymrqcndcftd.supabase.co", anonKey: "sb_publishable_G5qX_uSE1lBYfVLyGODbSg_2JHrmhL4" };
+const LIVE = { url: "", anonKey: "" };
 
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const isMinum = k => /minum/i.test(k||"");
+const QTY = {};
 let kat = "semua"; let STOK = null, DIPERBARUI = "", TOKEN = null;
 const kunci = (m,v) => slug(m.nama) + (v ? "__" + slug(v.nama) : "");
 
 function fotoEl(m, ph){
-  const names = m.foto ? [m.foto] : ["jpg","png","jpeg","webp"].map(e => slug(m.nama)+"."+e);
+  const names = (m.foto ? [m.foto] : ["jpg","png","jpeg","webp"].map(e => slug(m.nama)+"."+e)).concat(m.cadangan ? [m.cadangan] : []);
   let i = 0;
   const im = new Image(); im.alt = m.nama; im.loading = "lazy";
   im.onerror = () => { i++; if (i < names.length) im.src = "foto/" + names[i]; else im.remove(); };
@@ -306,16 +314,26 @@ function renderMenu(){
     if (m.ket){ const d = document.createElement("p"); d.className = "d"; d.textContent = m.ket; b.appendChild(d); }
         const baris = (m.varian && m.varian.length) ? m.varian : [{ nama: "Harga", harga: m.harga }];
     const ul = document.createElement("ul"); ul.className = "vr";
-    baris.forEach(v => { const li = document.createElement("li"); const n = document.createElement("span"); n.textContent = v.nama;
+    baris.forEach(v => { const li = document.createElement("li"); const n = document.createElement("span"); n.className = "nm"; n.textContent = v.nama;
       const p = document.createElement("b"); if (v.harga == null){ p.className = "na"; p.textContent = "Harga menyusul"; } else p.textContent = rp(v.harga);
+      const ctl = document.createElement("div"); ctl.className = "ctl";
       const sb = document.createElement("span"); const h0 = habisV(m,v); sb.className = "st " + (h0 ? "no" : "ok"); sb.textContent = h0 ? "Habis" : "Tersedia";
-      n.appendChild(sb); if (h0) li.classList.add("out");
-      if (!h0 && !TOKEN && DATA.kedai.kontak){ const pa = document.createElement("a"); pa.className = "pesan"; pa.textContent = "Pesan"; pa.target = "_blank"; pa.rel = "noopener";
+      ctl.appendChild(sb); if (h0) li.classList.add("out");
+      const key = adaV(m) ? kunci(m,v) : kunci(m);
+      if (!h0 && !TOKEN && DATA.kedai.kontak){
         const nm = adaV(m) ? (m.nama === "Jus" ? v.nama : m.nama + " (" + v.nama + ")") : m.nama;
-        pa.href = "https://wa.me/" + DATA.kedai.kontak + "?text=" + encodeURIComponent("Halo Kedai Pujasera, saya mau pesan " + nm + "."); n.appendChild(pa); }
-      if (TOKEN){ const key = adaV(m) ? kunci(m,v) : kunci(m); const tb = document.createElement("button"); tb.type = "button"; tb.className = "tgl";
-        const sk = !!(STOK && STOK[key]); tb.textContent = sk ? "Set tersedia" : "Set habis"; tb.addEventListener("click", () => setHabis(key, !sk, tb)); n.appendChild(tb); }
-      li.append(n,p); ul.appendChild(li); });
+        const st = document.createElement("span"); st.className = "step";
+        const mn = document.createElement("button"); mn.type = "button"; mn.textContent = "−"; mn.setAttribute("aria-label","Kurangi jumlah " + nm);
+        const q = document.createElement("span"); q.className = "q";
+        const pl = document.createElement("button"); pl.type = "button"; pl.textContent = "+"; pl.setAttribute("aria-label","Tambah jumlah " + nm);
+        const pa = document.createElement("a"); pa.className = "pesan"; pa.textContent = "Pesan"; pa.target = "_blank"; pa.rel = "noopener";
+        const upd = () => { const j = QTY[key] || 1; q.textContent = j; pa.href = "https://wa.me/" + DATA.kedai.kontak + "?text=" + encodeURIComponent("Halo Kedai Pujasera, saya mau pesan " + j + " " + nm + "."); };
+        mn.addEventListener("click", () => { QTY[key] = Math.max(1, (QTY[key] || 1) - 1); upd(); });
+        pl.addEventListener("click", () => { QTY[key] = Math.min(99, (QTY[key] || 1) + 1); upd(); });
+        upd(); st.append(mn,q,pl); ctl.append(st,pa); }
+      if (TOKEN){ const tb = document.createElement("button"); tb.type = "button"; tb.className = "tgl";
+        const sk = !!(STOK && STOK[key]); tb.textContent = sk ? "Set tersedia" : "Set habis"; tb.addEventListener("click", () => setHabis(key, !sk, tb)); ctl.appendChild(tb); }
+      li.append(n,p,ctl); ul.appendChild(li); });
     b.appendChild(ul);
     c.append(ph,b); g.appendChild(c);
   });
@@ -406,7 +424,7 @@ if (new URLSearchParams(location.search).has("edit")){
   DATA.menu.slice().forEach(addItem);
   $("add").addEventListener("click", () => { addItem(); renderAll(); });
   $("gen").addEventListener("click", () => {
-    const clean = { kedai: DATA.kedai, menu: DATA.menu.filter(m => m.nama).map(m => ({ nama:m.nama, kategori:m.kategori, ikon:m.ikon||"", ket:m.ket||"", harga:m.harga, foto:m.foto||null, ...(m.habis ? {habis:true} : {}), varian:(m.varian||[]).filter(v=>v.nama).map(v=>({nama:v.nama,harga:v.harga, ...(v.habis ? {habis:true} : {})})) })) };
+    const clean = { kedai: DATA.kedai, menu: DATA.menu.filter(m => m.nama).map(m => ({ nama:m.nama, kategori:m.kategori, ikon:m.ikon||"", ket:m.ket||"", harga:m.harga, foto:m.foto||null, ...(m.cadangan ? {cadangan:m.cadangan} : {}), ...(m.habis ? {habis:true} : {}), varian:(m.varian||[]).filter(v=>v.nama).map(v=>({nama:v.nama,harga:v.harga, ...(v.habis ? {habis:true} : {})})) })) };
     clean.kedai = { ...DATA.kedai, diperbarui: new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}) };
     $("out").value = "const DATA = " + JSON.stringify(clean, null, 2) + ";"; $("out").select();
   });
@@ -420,8 +438,10 @@ const H = tok => { const h = { apikey: LIVE.anonKey, "Content-Type": "applicatio
 function loadStok(){
   if (!LIVE.url) return Promise.resolve();
   return fetch(SB() + "/rest/v1/stok?select=kunci,habis,diperbarui", { headers: H(), cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(rows => {
-    STOK = {}; let t = 0;
-    rows.forEach(x => { if (x.habis) STOK[x.kunci] = true; const d = Date.parse(x.diperbarui); if (d > t) t = d; });
+    const baru = {}; let t = 0;
+    rows.forEach(x => { if (x.habis) baru[x.kunci] = true; const d = Date.parse(x.diperbarui); if (d > t) t = d; });
+    if (STOK && JSON.stringify(baru) === JSON.stringify(STOK)) return;
+    STOK = baru;
     DIPERBARUI = t ? new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
     renderMenu();
   }).catch(() => {});
