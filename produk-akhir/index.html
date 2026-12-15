@@ -240,7 +240,7 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
    stok: tambahkan habis: true pada menu atau varian yang sedang habis (hapus bila sudah tersedia lagi). diperbarui: tanggal terakhir stok dicek.
    kontak: nomor WhatsApp format 62812xxxx. */
 const DATA = {
-  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null, diperbarui: "15 Des 2026" },
+  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285360187634", peta: null, diperbarui: "15 Des 2026" },
   menu: [
     { nama: "Ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: null, foto: null, cadangan: "nasi-ayam-caplak.jpg", varian: [
         { nama: "Ayam saja", harga: 10000 },
@@ -274,7 +274,7 @@ const DATA = {
 /* ===== STOK LIVE (Supabase) =====
    Isi dua nilai ini dari proyek Supabase (lihat docs/stok-live.md).
    Bila dikosongkan, website tetap jalan memakai data statis di atas. */
-const LIVE = { url: "", anonKey: "" };
+const LIVE = { url: "https://urcjsbhwdymrqcndcftd.supabase.co", anonKey: "sb_publishable_G5qX_uSE1lBYfVLyGODbSg_2JHrmhL4" };
 
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
