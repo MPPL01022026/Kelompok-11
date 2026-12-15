@@ -95,6 +95,24 @@ h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);margin:0;line-hei
 .vr .na{color:var(--muted);font-weight:400;font-style:italic}
 .price{margin-top:auto;padding-top:.6rem;font-size:1.25rem;font-weight:700;color:var(--terra)}
 .price.na{font-size:.95rem;font-weight:400;color:var(--muted);font-style:italic}
+.st{font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;margin-left:.5rem;white-space:nowrap}
+.st.ok{background:#e3f3e8;color:#1d6b3a}
+.st.no{background:#fde4df;color:#b3361b}
+.vr li.out span:first-child{color:var(--muted);text-decoration:line-through}
+.vr li.out b{color:var(--muted);text-decoration:line-through}
+.card.soldout .ph img,.card.soldout .ph-i{filter:grayscale(1);opacity:.55}
+.badge-out{position:absolute;top:.8rem;right:.8rem;background:#b3361b;color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;z-index:1}
+.stok-info{color:var(--muted);font-size:.9rem;margin:.4rem 0 0}
+.only{display:flex;align-items:center;gap:.4rem;font-size:.92rem;color:var(--ink);cursor:pointer}
+ .pesan{margin-left:.5rem;background:#25d366;color:#fff!important;border-radius:999px;font-size:.72rem;font-weight:700;padding:.15rem .65rem;text-decoration:none}
+.pesan:hover{background:#1da851}
+.tgl{margin-left:.5rem;border:1.5px solid var(--terra);background:#fff;color:var(--terra);border-radius:999px;font:inherit;font-size:.72rem;font-weight:700;padding:.1rem .6rem;cursor:pointer}
+.tgl:hover{background:var(--terra);color:#fff}
+#kelola{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid var(--terra);padding:.8rem 1rem;z-index:50;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+#kelola input{padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;min-width:0;flex:1 1 150px}
+#kelola .msg{font-size:.9rem;color:var(--muted);flex:1 1 100%}
+.chk{display:flex!important;align-items:center;gap:.4rem;font-weight:500!important;margin-top:.5rem!important}
+.chk input{width:auto!important}
 .empty{padding:2.5rem;text-align:center;color:var(--muted);background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r)}
 
 /* info */
@@ -131,7 +149,7 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
 .eitem .top label{margin-top:0}
 .slug{font-size:.82rem;color:var(--muted);margin:.5rem 0 0}
 .slug code{background:#fff;padding:.1rem .4rem;border-radius:6px}
-.vrow{display:grid;grid-template-columns:2fr 1fr auto;gap:.5rem;margin-top:.4rem}
+.vrow{display:grid;grid-template-columns:2fr 1fr auto auto;align-items:center;gap:.5rem;margin-top:.4rem}
 .small{padding:.35rem .8rem;font-size:.85rem;border-radius:8px}
 .del{background:#b3261e}.del:hover{background:#8f1d17}
 #out{width:100%;min-height:200px;font-family:Consolas,monospace;font-size:.82rem;padding:.8rem;border:1.5px solid var(--line);border-radius:10px;margin-top:.4rem}
@@ -163,8 +181,10 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
 <div class="sh"><span class="eyebrow">Menu</span><h2 id="h-menu">Daftar menu</h2><p>Pilih kategori atau cari menu yang kamu mau. Harga bisa berbeda tiap varian.</p></div>
 <div class="tools">
 <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+<label class="only"><input type="checkbox" id="only"> Tersedia saja</label>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Cari menu..." aria-label="Cari menu"></div>
 </div>
+<p class="stok-info" id="stokinfo"></p>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>Menu yang dicari tidak ditemukan.</div>
@@ -210,33 +230,51 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
 /* ===== DATA KEDAI: ubah hanya bagian ini =====
    harga: null = belum diisi. varian: daftar pilihan dengan harga masing-masing (kosongkan harga utama bila memakai varian).
    foto: opsional. Bila kosong, otomatis mencari foto/<nama-menu>.jpg (mis. foto/nasi-goreng.jpg), lalu .png, lalu .jpeg.
+   stok: tambahkan habis: true pada menu atau varian yang sedang habis (hapus bila sudah tersedia lagi). diperbarui: tanggal terakhir stok dicek.
    kontak: nomor WhatsApp format 62812xxxx. */
 const DATA = {
-  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null },
+  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null, diperbarui: "15 Des 2026" },
   menu: [
+    { nama: "Ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: null, foto: "nasi-ayam-caplak.jpg", varian: [
+        { nama: "Ayam saja", harga: 10000 },
+        { nama: "Pakai nasi", harga: 12000 } ] },
+    { nama: "Nasi soto", kategori: "Makanan", ikon: "🍜", ket: "", harga: 10000, foto: null, varian: [] },
     { nama: "Nasi goreng", kategori: "Makanan", ikon: "🍛", ket: "", harga: null, foto: null, varian: [
         { nama: "Original", harga: 10000 },
         { nama: "Pakai telur", harga: 12000 },
         { nama: "Pakai ayam", harga: 15000 } ] },
-    { nama: "Nasi ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: 12000, foto: null, varian: [] },
-    { nama: "Jus", kategori: "Minuman", ikon: "🍹", ket: "Aneka jus segar", harga: null, foto: null, varian: [
-        { nama: "Jus alpukat", harga: 5000 },
-        { nama: "Jus mangga", harga: 5000 },
-        { nama: "Jus jeruk", harga: 5000 },
-        { nama: "Jus jambu", harga: 5000 },
-        { nama: "Jus semangka", harga: 5000 },
-        { nama: "Jus buah naga", harga: 5000 } ] },
+    { nama: "Sop buah", kategori: "Minuman", ikon: "🍧", ket: "", harga: 10000, foto: null, varian: [] },
+    { nama: "Jus alpukat", kategori: "Minuman", ikon: "🥑", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus mangga", kategori: "Minuman", ikon: "🥭", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus jeruk", kategori: "Minuman", ikon: "🍊", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus jambu", kategori: "Minuman", ikon: "🍈", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus semangka", kategori: "Minuman", ikon: "🍉", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus buah naga", kategori: "Minuman", ikon: "🐉", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus melon", kategori: "Minuman", ikon: "🍈", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus sirsak", kategori: "Minuman", ikon: "🍹", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus nanas", kategori: "Minuman", ikon: "🍍", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus wortel", kategori: "Minuman", ikon: "🥕", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
+    { nama: "Jus tomat", kategori: "Minuman", ikon: "🍅", ket: "", harga: 5000, foto: "jus.jpg", varian: [] },
     { nama: "Es teh", kategori: "Minuman", ikon: "🍵", ket: "", harga: 5000, foto: null, varian: [] },
+    { nama: "Coffee avocado", kategori: "Minuman", ikon: "☕", ket: "", harga: 7000, foto: null, varian: [] },
+    { nama: "Teh hijau", kategori: "Minuman", ikon: "🍵", ket: "", harga: 5000, foto: null, varian: [] },
+    { nama: "Teh susu", kategori: "Minuman", ikon: "🧋", ket: "", harga: 5000, foto: null, varian: [] },
     { nama: "Minuman sachet", kategori: "Minuman", ikon: "🧃", ket: "", harga: 5000, foto: null, varian: [] }
   ]
 };
 /* ===== akhir DATA ===== */
 
+/* ===== STOK LIVE (Supabase) =====
+   Isi dua nilai ini dari proyek Supabase (lihat docs/stok-live.md).
+   Bila dikosongkan, website tetap jalan memakai data statis di atas. */
+const LIVE = { url: "", anonKey: "" };
+
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const isMinum = k => /minum/i.test(k||"");
-let kat = "semua";
+let kat = "semua"; let STOK = null, DIPERBARUI = "", TOKEN = null;
+const kunci = (m,v) => slug(m.nama) + (v ? "__" + slug(v.nama) : "");
 
 function fotoEl(m, ph){
   const names = m.foto ? [m.foto] : ["jpg","png","jpeg","webp"].map(e => slug(m.nama)+"."+e);
@@ -248,7 +286,11 @@ function fotoEl(m, ph){
 
 function renderMenu(){
   const q = $("q").value.trim().toLowerCase();
-  const list = DATA.menu.filter(m => m.nama && (kat==="semua" || m.kategori===kat) &&
+  const adaV = m => !!(m.varian && m.varian.length);
+  const habisV = (m,v) => STOK ? !!(STOK[kunci(m)] || (v && STOK[kunci(m,v)])) : !!(m.habis || (v && v.habis));
+  const semuaHabis = m => adaV(m) ? (habisV(m) || m.varian.every(v => habisV(m,v))) : habisV(m);
+  const only = $("only").checked;
+  const list = DATA.menu.filter(m => m.nama && (kat==="semua" || m.kategori===kat) && (!only || !semuaHabis(m)) &&
     (!q || (m.nama+" "+(m.ket||"")+" "+(m.varian||[]).map(v=>v.nama).join(" ")).toLowerCase().includes(q)));
   const g = $("grid"); g.innerHTML = "";
   list.forEach((m,i) => {
@@ -258,6 +300,7 @@ function renderMenu(){
     const pt = document.createElement("span"); pt.className = "ph-t"; pt.textContent = "Foto menyusul";
     ph.append(ic,pt); fotoEl(m,ph);
     const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = m.kategori; ph.appendChild(tg);
+    if (semuaHabis(m)){ c.classList.add("soldout"); const bo = document.createElement("span"); bo.className = "badge-out"; bo.textContent = "Habis"; ph.appendChild(bo); }
     const b = document.createElement("div"); b.className = "cb";
     const h = document.createElement("h3"); h.textContent = m.nama; b.appendChild(h);
     if (m.ket){ const d = document.createElement("p"); d.className = "d"; d.textContent = m.ket; b.appendChild(d); }
@@ -265,11 +308,20 @@ function renderMenu(){
     const ul = document.createElement("ul"); ul.className = "vr";
     baris.forEach(v => { const li = document.createElement("li"); const n = document.createElement("span"); n.textContent = v.nama;
       const p = document.createElement("b"); if (v.harga == null){ p.className = "na"; p.textContent = "Harga menyusul"; } else p.textContent = rp(v.harga);
+      const sb = document.createElement("span"); const h0 = habisV(m,v); sb.className = "st " + (h0 ? "no" : "ok"); sb.textContent = h0 ? "Habis" : "Tersedia";
+      n.appendChild(sb); if (h0) li.classList.add("out");
+      if (!h0 && !TOKEN && DATA.kedai.kontak){ const pa = document.createElement("a"); pa.className = "pesan"; pa.textContent = "Pesan"; pa.target = "_blank"; pa.rel = "noopener";
+        const nm = adaV(m) ? (m.nama === "Jus" ? v.nama : m.nama + " (" + v.nama + ")") : m.nama;
+        pa.href = "https://wa.me/" + DATA.kedai.kontak + "?text=" + encodeURIComponent("Halo Kedai Pujasera, saya mau pesan " + nm + "."); n.appendChild(pa); }
+      if (TOKEN){ const key = adaV(m) ? kunci(m,v) : kunci(m); const tb = document.createElement("button"); tb.type = "button"; tb.className = "tgl";
+        const sk = !!(STOK && STOK[key]); tb.textContent = sk ? "Set tersedia" : "Set habis"; tb.addEventListener("click", () => setHabis(key, !sk, tb)); n.appendChild(tb); }
       li.append(n,p); ul.appendChild(li); });
     b.appendChild(ul);
     c.append(ph,b); g.appendChild(c);
   });
   $("count").textContent = list.length + " menu ditampilkan";
+  const tgl = STOK && DIPERBARUI ? DIPERBARUI : (!STOK ? DATA.kedai.diperbarui : "");
+  $("stokinfo").textContent = STOK ? ("Stok live" + (tgl ? ", terakhir diperbarui " + tgl : "") + ". Hubungi kedai untuk memastikan.") : (tgl ? "Status stok diperbarui: " + tgl + ". Hubungi kedai untuk memastikan." : "");
   $("empty").hidden = list.length > 0;
 }
 
@@ -326,8 +378,9 @@ if (new URLSearchParams(location.search).has("edit")){
     m.varian = m.varian || [];
     const box = document.createElement("div"); box.className = "eitem";
     box.innerHTML = '<div class="top"><div><label>Nama menu</label><input class="n"></div><div><label>Kategori</label><input class="k" list="kats"></div><div><label>Harga utama (Rp)</label><input class="h" inputmode="numeric"></div><button type="button" class="btn del small">Hapus</button></div>' +
-      '<label>Keterangan (opsional)</label><input class="t"><p class="slug"></p><div class="vs"></div><button type="button" class="btn ghost small addv" style="margin-top:.6rem">+ Tambah varian</button>';
+      '<label class="chk"><input type="checkbox" class="hb"> Stok habis (seluruh menu)</label><label>Keterangan (opsional)</label><input class="t"><p class="slug"></p><div class="vs"></div><button type="button" class="btn ghost small addv" style="margin-top:.6rem">+ Tambah varian</button>';
     const n = box.querySelector(".n"), k = box.querySelector(".k"), h = box.querySelector(".h"), t = box.querySelector(".t"), sl = box.querySelector(".slug"), vs = box.querySelector(".vs");
+    const hb = box.querySelector(".hb"); hb.checked = !!m.habis; hb.addEventListener("change", () => { m.habis = hb.checked; renderAll(); });
     n.value = m.nama; k.value = m.kategori; h.value = m.harga == null ? "" : m.harga; t.value = m.ket || "";
     const upd = () => { m.nama = n.value.trim(); m.kategori = k.value.trim() || "Makanan"; m.harga = num(h.value); m.ket = t.value.trim();
       sl.innerHTML = m.nama ? 'Nama berkas foto: <code>' + slug(m.nama) + '.jpg</code>' : ''; renderAll(); };
@@ -335,7 +388,8 @@ if (new URLSearchParams(location.search).has("edit")){
     function addV(v){
       v = v || { nama:"", harga:null }; if (!m.varian.includes(v)) m.varian.push(v);
       const r = document.createElement("div"); r.className = "vrow";
-      r.innerHTML = '<input class="vn" placeholder="Nama varian (mis. Pakai telur)"><input class="vh" inputmode="numeric" placeholder="Harga (Rp)"><button type="button" class="btn del small">✕</button>';
+      r.innerHTML = '<input class="vn" placeholder="Nama varian (mis. Pakai telur)"><input class="vh" inputmode="numeric" placeholder="Harga (Rp)"><label class="chk" style="margin:0"><input type="checkbox" class="vb"> Habis</label><button type="button" class="btn del small">✕</button>';
+      const vb = r.querySelector(".vb"); vb.checked = !!v.habis; vb.addEventListener("change", () => { v.habis = vb.checked; renderAll(); });
       const vn = r.querySelector(".vn"), vh = r.querySelector(".vh");
       vn.value = v.nama; vh.value = v.harga == null ? "" : v.harga;
       const u = () => { v.nama = vn.value.trim(); v.harga = num(vh.value); renderAll(); };
@@ -352,8 +406,44 @@ if (new URLSearchParams(location.search).has("edit")){
   DATA.menu.slice().forEach(addItem);
   $("add").addEventListener("click", () => { addItem(); renderAll(); });
   $("gen").addEventListener("click", () => {
-    const clean = { kedai: DATA.kedai, menu: DATA.menu.filter(m => m.nama).map(m => ({ nama:m.nama, kategori:m.kategori, ikon:m.ikon||"", ket:m.ket||"", harga:m.harga, foto:m.foto||null, varian:(m.varian||[]).filter(v=>v.nama).map(v=>({nama:v.nama,harga:v.harga})) })) };
+    const clean = { kedai: DATA.kedai, menu: DATA.menu.filter(m => m.nama).map(m => ({ nama:m.nama, kategori:m.kategori, ikon:m.ikon||"", ket:m.ket||"", harga:m.harga, foto:m.foto||null, ...(m.habis ? {habis:true} : {}), varian:(m.varian||[]).filter(v=>v.nama).map(v=>({nama:v.nama,harga:v.harga, ...(v.habis ? {habis:true} : {})})) })) };
+    clean.kedai = { ...DATA.kedai, diperbarui: new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}) };
     $("out").value = "const DATA = " + JSON.stringify(clean, null, 2) + ";"; $("out").select();
+  });
+}
+$("only").addEventListener("change", renderAll);
+
+/* ---- stok live (Supabase) ---- */
+const SB = () => LIVE.url.replace(/\/$/,"");
+const H = tok => ({ apikey: LIVE.anonKey, Authorization: "Bearer " + (tok || LIVE.anonKey), "Content-Type": "application/json" });
+function loadStok(){
+  if (!LIVE.url) return Promise.resolve();
+  return fetch(SB() + "/rest/v1/stok?select=kunci,habis,diperbarui", { headers: H(), cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(rows => {
+    STOK = {}; let t = 0;
+    rows.forEach(x => { if (x.habis) STOK[x.kunci] = true; const d = Date.parse(x.diperbarui); if (d > t) t = d; });
+    DIPERBARUI = t ? new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
+    renderMenu();
+  }).catch(() => {});
+}
+function setHabis(key, val, btn){
+  if (btn) btn.disabled = true;
+  fetch(SB() + "/rest/v1/stok?on_conflict=kunci", { method: "POST", headers: { ...H(TOKEN), Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({ kunci: key, habis: val, diperbarui: new Date().toISOString() }) })
+    .then(r => { if (!r.ok) throw r.status; return loadStok(); })
+    .catch(e => { alert(e === 401 || e === 403 ? "Sesi habis atau tidak punya izin. Masuk lagi." : "Gagal menyimpan stok. Cek koneksi."); TOKEN = null; renderMenu(); if (btn) btn.disabled = false; });
+}
+if (LIVE.url){ loadStok(); setInterval(loadStok, 10000); document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStok(); }); }
+
+/* ---- panel pengelola: buka dengan ?kelola ---- */
+if (new URLSearchParams(location.search).has("kelola")){
+  const p = document.createElement("div"); p.id = "kelola";
+  p.innerHTML = LIVE.url ? '<b>Pengelola</b><input id="kem" type="email" placeholder="Email" autocomplete="username"><input id="kpw" type="password" placeholder="Kata sandi" autocomplete="current-password"><button class="btn small" id="kmasuk" type="button">Masuk</button><span class="msg" id="kmsg">Masuk untuk mengubah stok.</span>' : '<span class="msg">Stok live belum diatur (LIVE.url dan LIVE.anonKey masih kosong).</span>';
+  document.body.appendChild(p);
+  if (LIVE.url) $("kmasuk").addEventListener("click", () => {
+    $("kmsg").textContent = "Memeriksa...";
+    fetch(SB() + "/auth/v1/token?grant_type=password", { method:"POST", headers: H(), body: JSON.stringify({ email: $("kem").value.trim(), password: $("kpw").value }) })
+      .then(r => r.json()).then(o => { if (!o.access_token) throw 0; TOKEN = o.access_token; $("kmsg").textContent = "Berhasil masuk. Klik tombol di tiap menu untuk mengubah stok."; $("kpw").value = ""; renderMenu(); })
+      .catch(() => { $("kmsg").textContent = "Email atau kata sandi salah."; });
   });
 }
 heroFoto(); renderAll();
