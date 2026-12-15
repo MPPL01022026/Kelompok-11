@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Stok — Kedai Pujasera</title>
+<style>
+:root{--cream:#fbf6ec;--paper:#fffdf8;--ink:#23201b;--muted:#6f675b;--line:#e8dfcd;--green:#1d4a38;--green-d:#14352a;--terra:#c8522b;--ok:#1d8a4a;--no:#b3361b;--shadow:0 1px 2px rgba(35,32,27,.06),0 8px 24px rgba(35,32,27,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+.login{min-height:100vh;display:grid;place-items:center;padding:1.2rem;background:linear-gradient(160deg,#1d4a38,#14352a)}
+.box{width:100%;max-width:400px;background:var(--paper);border-radius:20px;padding:2rem 1.6rem;box-shadow:var(--shadow)}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--green);color:#e9b44c;display:grid;place-items:center;font-size:1.6rem;margin:0 auto .8rem}
+.box h1{margin:0;text-align:center;font-family:Georgia,serif;font-size:1.5rem;color:var(--green)}
+.box p.sub{text-align:center;color:var(--muted);margin:.2rem 0 1.4rem;font-size:.95rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
+input[type=email],input[type=password],input[type=search]{width:100%;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(29,74,56,.15)}
+.pw{position:relative}.pw button{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-size:.85rem;padding:.4rem .6rem}
+.go{width:100%;margin-top:1.3rem;padding:.85rem;border:0;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:1rem}
+.go:disabled{opacity:.6}
+.err{color:var(--no);font-size:.9rem;margin:.8rem 0 0;min-height:1.2em;text-align:center}
+.back{display:block;text-align:center;margin-top:1rem;color:var(--muted);font-size:.9rem}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{max-width:900px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem}
+.bar b{font-family:Georgia,serif;color:var(--green);font-size:1.15rem;margin-right:auto}
+.lnk{color:var(--green);text-decoration:none;font-size:.9rem;font-weight:600}
+.out{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .9rem;font-weight:600;color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:1.2rem 1rem 5rem}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+.sum div{background:var(--paper);border-radius:14px;padding:.8rem 1rem;box-shadow:var(--shadow)}
+.sum span{display:block;font-size:.8rem;color:var(--muted)}.sum strong{font-size:1.7rem;font-family:Georgia,serif}
+.sum .a strong{color:var(--ok)}.sum .b strong{color:var(--no)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.tools input{flex:1 1 200px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:.5rem 1rem;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--green);color:#fff}
+.reset{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:600}
+.m{background:var(--paper);border-radius:16px;padding:.4rem 1rem;margin-bottom:.8rem;box-shadow:var(--shadow)}
+.m h2{margin:.6rem 0 .1rem;font-family:Georgia,serif;font-size:1.1rem;color:var(--green)}
+.m h2 small{font-family:Inter,sans-serif;font-weight:500;color:var(--muted);font-size:.8rem}
+.r{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.m h2+.r{border-top:0}
+.r .n{flex:1;min-width:0}.r .n b{display:block;font-weight:600}.r .n span{font-size:.85rem;color:var(--muted)}
+.sw{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.85rem;min-width:105px;justify-content:flex-end}
+.sw.ok{color:var(--ok)}.sw.no{color:var(--no)}
+.tg{position:relative;width:52px;height:30px;border-radius:999px;border:0;background:#c9c2b4;transition:.2s;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tg.on{background:var(--ok)}.tg.on::after{left:25px}
+.tg:disabled{opacity:.5}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;z-index:20}
+.kosong{text-align:center;color:var(--muted);padding:2rem 0}
+@media(max-width:480px){.sw span{display:none}.sw{min-width:0}.sum strong{font-size:1.4rem}}
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <form class="box" id="fl" autocomplete="on">
+    <div class="logo">🍽</div>
+    <h1>Admin Kedai Pujasera</h1>
+    <p class="sub">Masuk untuk mengatur stok menu</p>
+    <label for="em">Email</label>
+    <input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Kata sandi</label>
+    <div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="lihat">Lihat</button></div>
+    <button class="go" id="masuk" type="submit">Masuk</button>
+    <p class="err" id="err" role="alert"></p>
+    <a class="back" href="../">← Kembali ke website</a>
+  </form>
+</section>
+
+<section id="dash" hidden>
+  <header class="top"><div class="bar"><b>Dashboard Stok</b><a class="lnk" href="../" target="_blank" rel="noopener">Lihat website</a><button class="out" id="keluar" type="button">Keluar</button></div></header>
+  <main>
+    <div class="sum"><div><span>Total item</span><strong id="sT">0</strong></div><div class="a"><span>Tersedia</span><strong id="sA">0</strong></div><div class="b"><span>Habis</span><strong id="sB">0</strong></div></div>
+    <div class="tools">
+      <input id="cari" type="search" placeholder="Cari menu...">
+      <div class="seg" id="seg"><button type="button" data-f="semua" class="on">Semua</button><button type="button" data-f="habis">Habis</button></div>
+      <button class="reset" id="reset" type="button">Set semua tersedia</button>
+    </div>
+    <div id="list"></div>
+  </main>
+</section>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const kunci = (m,v) => slug(m.nama) + (v ? "__" + slug(v.nama) : "");
+const rp = n => n == null ? "Harga menyusul" : "Rp" + Number(n).toLocaleString("id-ID");
+let DATA, LIVE, STOK = {}, SES = null, filter = "semua";
+const SB = () => LIVE.url.replace(/\/$/,"");
+const hdr = tok => { const h = { apikey: LIVE.anonKey, "Content-Type": "application/json" }; if (tok) h.Authorization = "Bearer " + tok; else if (/^eyJ/.test(LIVE.anonKey)) h.Authorization = "Bearer " + LIVE.anonKey; return h; };
+const toast = t => { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 2200); };
+
+/* ambil DATA dan LIVE dari ../index.html supaya hanya ada satu sumber data */
+async function muatKonfigurasi(){
+  const t = await (await fetch("../index.html", { cache: "no-store" })).text();
+  const a = t.indexOf("\nconst DATA = {") + 1, b = t.indexOf("\n};", a) + 3;
+  const l = t.match(/\nconst LIVE = \{[^}]*\};/);
+  if (a < 1 || !l) throw new Error("data tidak ditemukan");
+  const f = new Function(t.slice(a, b) + "\n" + l[0] + "\nreturn { DATA, LIVE };");
+  return f();
+}
+
+function simpanSesi(o){ SES = { access: o.access_token, refresh: o.refresh_token, exp: Date.now() + (o.expires_in || 3600) * 1000 - 60000 };
+  try { sessionStorage.setItem("pjs-ses", JSON.stringify(SES)); } catch(e){} }
+function hapusSesi(){ SES = null; try { sessionStorage.removeItem("pjs-ses"); } catch(e){} }
+async function tokenAktif(){
+  if (!SES) return null;
+  if (Date.now() < SES.exp) return SES.access;
+  try { const r = await fetch(SB() + "/auth/v1/token?grant_type=refresh_token", { method:"POST", headers: hdr(), body: JSON.stringify({ refresh_token: SES.refresh }) });
+    const o = await r.json(); if (!o.access_token) throw 0; simpanSesi(o); return SES.access; } catch(e){ hapusSesi(); return null; }
+}
+
+async function muatStok(){
+  const r = await fetch(SB() + "/rest/v1/stok?select=kunci,habis", { headers: hdr(), cache: "no-store" });
+  if (!r.ok) throw new Error("baca stok gagal");
+  STOK = {}; (await r.json()).forEach(x => { if (x.habis) STOK[x.kunci] = true; });
+}
+async function tulis(rows){
+  const tok = await tokenAktif(); if (!tok) { tampilLogin("Sesi habis, silakan masuk lagi."); throw 0; }
+  const r = await fetch(SB() + "/rest/v1/stok?on_conflict=kunci", { method:"POST", headers: { ...hdr(tok), Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows) });
+  if (!r.ok) { if (r.status === 401 || r.status === 403) { hapusSesi(); tampilLogin("Tidak punya izin atau sesi habis. Masuk lagi."); } throw r.status; }
+}
+
+function items(){
+  const o = [];
+  DATA.menu.filter(m => m.nama).forEach(m => {
+    const ada = m.varian && m.varian.length;
+    (ada ? m.varian : [null]).forEach(v => o.push({ m, v, key: ada ? kunci(m,v) : kunci(m), label: ada ? v.nama : "Satu porsi", harga: v ? v.harga : m.harga }));
+  });
+  return o;
+}
+
+function gambar(){
+  const all = items(), q = $("cari").value.trim().toLowerCase();
+  const habis = all.filter(i => STOK[i.key]).length;
+  $("sT").textContent = all.length; $("sB").textContent = habis; $("sA").textContent = all.length - habis;
+  const box = $("list"); box.textContent = "";
+  let tampil = 0;
+  DATA.menu.filter(m => m.nama).forEach(m => {
+    let rows = all.filter(i => i.m === m);
+    if (q && !m.nama.toLowerCase().includes(q)) return;
+    if (filter === "habis") rows = rows.filter(i => STOK[i.key]);
+    if (!rows.length) return;
+    tampil++;
+    const d = document.createElement("div"); d.className = "m";
+    const h = document.createElement("h2"); h.textContent = m.nama; const sm = document.createElement("small"); sm.textContent = "  " + m.kategori; h.appendChild(sm); d.appendChild(h);
+    rows.forEach(i => {
+      const hb = !!STOK[i.key];
+      const r = document.createElement("div"); r.className = "r";
+      const n = document.createElement("div"); n.className = "n"; const b = document.createElement("b"); b.textContent = i.label; const s = document.createElement("span"); s.textContent = rp(i.harga); n.append(b,s);
+      const sw = document.createElement("div"); sw.className = "sw " + (hb ? "no" : "ok");
+      const tx = document.createElement("span"); tx.textContent = hb ? "Habis" : "Tersedia";
+      const tg = document.createElement("button"); tg.type = "button"; tg.className = "tg" + (hb ? "" : " on"); tg.setAttribute("role","switch"); tg.setAttribute("aria-checked", String(!hb)); tg.setAttribute("aria-label", m.nama + " " + i.label + ": " + (hb ? "habis" : "tersedia"));
+      tg.addEventListener("click", async () => {
+        tg.disabled = true; const baru = !hb;
+        try { await tulis([{ kunci: i.key, habis: baru, diperbarui: new Date().toISOString() }]); if (baru) STOK[i.key] = true; else delete STOK[i.key]; toast(m.nama + (i.v ? " (" + i.label + ")" : "") + (baru ? " ditandai habis" : " tersedia lagi")); }
+        catch(e){ if (e !== 0) toast("Gagal menyimpan. Cek koneksi."); }
+        gambar();
+      });
+      sw.append(tx,tg); r.append(n,sw); d.appendChild(r);
+    });
+    box.appendChild(d);
+  });
+  if (!tampil){ const k = document.createElement("p"); k.className = "kosong"; k.textContent = filter === "habis" ? "Tidak ada menu yang habis." : "Menu tidak ditemukan."; box.appendChild(k); }
+}
+
+function tampilLogin(pesan){ $("dash").hidden = true; $("login").hidden = false; $("err").textContent = pesan || ""; $("masuk").disabled = false; $("masuk").textContent = "Masuk"; }
+async function tampilDash(){ $("login").hidden = true; $("dash").hidden = false; try { await muatStok(); } catch(e){ toast("Gagal memuat stok"); } gambar(); }
+
+$("lihat").addEventListener("click", () => { const p = $("pw"); const t = p.type === "password"; p.type = t ? "text" : "password"; $("lihat").textContent = t ? "Sembunyikan" : "Lihat"; });
+$("fl").addEventListener("submit", async e => {
+  e.preventDefault(); $("err").textContent = ""; $("masuk").disabled = true; $("masuk").textContent = "Memeriksa...";
+  try {
+    const r = await fetch(SB() + "/auth/v1/token?grant_type=password", { method:"POST", headers: hdr(), body: JSON.stringify({ email: $("em").value.trim(), password: $("pw").value }) });
+    const o = await r.json(); if (!o.access_token) throw 0;
+    simpanSesi(o); $("pw").value = ""; tampilDash();
+  } catch(e){ tampilLogin("Email atau kata sandi salah."); }
+});
+$("keluar").addEventListener("click", () => { hapusSesi(); tampilLogin(""); });
+$("cari").addEventListener("input", gambar);
+$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; [...$("seg").children].forEach(x => x.classList.toggle("on", x === b)); gambar(); });
+$("reset").addEventListener("click", async () => {
+  const hb = Object.keys(STOK); if (!hb.length){ toast("Semua sudah tersedia"); return; }
+  if (!confirm("Set " + hb.length + " item menjadi tersedia?")) return;
+  try { const t = new Date().toISOString(); await tulis(hb.map(k => ({ kunci: k, habis: false, diperbarui: t }))); STOK = {}; toast("Semua item tersedia"); } catch(e){ if (e !== 0) toast("Gagal menyimpan."); }
+  gambar();
+});
+
+(async () => {
+  try { ({ DATA, LIVE } = await muatKonfigurasi()); } catch(e){ document.body.innerHTML = "<p style='padding:2rem'>Gagal memuat data menu.</p>"; return; }
+  if (!LIVE.url || !LIVE.anonKey){ $("login").hidden = false; $("fl").innerHTML = "<div class='logo'>🍽</div><h1>Admin Kedai Pujasera</h1><p class='sub'>Stok live belum diatur. Isi baris <code>const LIVE</code> di <code>produk-akhir/index.html</code>.</p><a class='back' href='../'>← Kembali ke website</a>"; return; }
+  try { const s = JSON.parse(sessionStorage.getItem("pjs-ses")); if (s && s.access) SES = s; } catch(e){}
+  if (SES && await tokenAktif()) tampilDash(); else tampilLogin("");
+})();
+</script>
+</body>
+</html>
