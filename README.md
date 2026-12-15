@@ -4,6 +4,7 @@
 
 <br>
 
+[![Akses](https://img.shields.io/badge/AKSES%20%26%20DEMO-c8522b?style=for-the-badge)](#akses)
 [![Tentang](https://img.shields.io/badge/TENTANG-0d47a1?style=for-the-badge)](#tentang)
 [![Tim](https://img.shields.io/badge/TIM-1565c0?style=for-the-badge)](#tim)
 [![Level](https://img.shields.io/badge/LEVEL-1976d2?style=for-the-badge)](#level)
@@ -53,6 +54,35 @@ Proyek ini adalah tugas kelompok dengan studi kasus Kedai Pujasera. Kami membuat
 | 🍛 Nasi goreng | Makanan |
 
 </details>
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<a id="akses"></a>
+## 🔗 Akses Website
+
+Link GitHub Pages utama otomatis membuka halaman pelanggan. Halaman admin punya link sendiri.
+
+| 🍽️ Pelanggan | 🔐 Admin (atur stok) |
+|:---:|:---:|
+| <img src="assets/qr-pelanggan.png" width="180" alt="QR halaman pelanggan"> | <img src="assets/qr-admin.png" width="180" alt="QR halaman admin"> |
+| [**Buka halaman pelanggan**](https://mppl01022026.github.io/Kelompok-11/produk-akhir/) | [**Buka halaman admin**](https://mppl01022026.github.io/Kelompok-11/produk-akhir/admin/) |
+| Lihat menu, harga, stok, lalu pesan lewat WhatsApp | Login lalu atur menu tersedia atau habis |
+
+### 🧪 Akun demo admin
+
+Siapa pun yang mengunjungi repositori ini boleh mencoba menjadi admin:
+
+| | |
+|---|---|
+| **Email** | `pujasera@gmail.com` |
+| **Kata sandi** | `pujasera123` |
+
+1. Buka halaman admin di atas, lalu login dengan akun demo.
+2. Geser saklar di samping menu untuk menandai **tersedia** atau **habis**.
+3. Buka halaman pelanggan. Status stok berubah dalam sekitar 10 detik.
+4. Setelah mencoba, klik **Set semua tersedia** supaya stok kembali normal.
+
+> ⚠️ Akun demo terhubung ke data stok yang sama dengan website, jadi perubahan yang kamu buat terlihat oleh semua pengunjung. Mohon kembalikan stok setelah mencoba.
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -198,13 +228,13 @@ Klik tiap level untuk melihat isinya.
 
 ### ✅ Progres
 
-- [x] Inisiasi: studi kasus, ide proyek, Project Charter, Stakeholder Register
-- [x] Perencanaan: WBS, pembagian tugas, pemahaman Git dan GitHub
-- [x] Analisis kebutuhan
-- [x] Perancangan
-- [x] Pengembangan
-- [x] Pengujian
-- [x] Dokumentasi akhir
+- ✅ Inisiasi: studi kasus, ide proyek, Project Charter, Stakeholder Register
+- ✅ Perencanaan: WBS, pembagian tugas, pemahaman Git dan GitHub
+- ✅ Analisis kebutuhan
+- ✅ Perancangan
+- ✅ Pengembangan
+- ✅ Pengujian
+- ✅ Dokumentasi akhir
 
 <a id="jadwal"></a>
 ## 📅 Jadwal Proyek
