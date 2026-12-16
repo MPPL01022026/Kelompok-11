@@ -111,6 +111,22 @@ h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);margin:0;line-hei
 .step button{width:30px;height:30px;border:0;background:transparent;font:inherit;font-size:1.1rem;font-weight:700;color:var(--green);cursor:pointer;border-radius:999px}
 .step button:active{background:var(--line)}
 .step .q{min-width:1.6rem;text-align:center;font-weight:700;font-size:.92rem}
+#kbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--green);color:#fff;padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+#kbar .ki{flex:1;font-weight:600;min-width:0}#kbar .ki small{display:block;font-weight:400;opacity:.85}
+#kbar button{background:#fff;color:var(--green);border:0;border-radius:999px;padding:.6rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+#ksheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#ksheet .pn{background:var(--paper);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:1.1rem 1.2rem 1.4rem}
+#ksheet h3{margin:0 0 .6rem;font-family:Georgia,serif;color:var(--green);display:flex;justify-content:space-between;align-items:center}
+#ksheet h3 button{border:0;background:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+#ksheet .kr{display:flex;align-items:center;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#ksheet .kr .n{flex:1;min-width:0}#ksheet .kr .n small{display:block;color:var(--muted)}
+#ksheet .tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:.8rem 0;border-top:2px solid var(--line)}
+#ksheet .aks{display:flex;gap:.6rem}
+#ksheet .aks .kos{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.7rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+#ksheet .aks a{flex:1;text-align:center;background:#25d366;color:#fff;border-radius:999px;padding:.75rem 1rem;font-weight:700;text-decoration:none}
+body.kb{padding-bottom:72px}
+.step.aktif{border-color:var(--green)}
+.step button:disabled{opacity:.35;cursor:default}
 .pesan{margin-left:0;padding:.35rem 1rem!important;font-size:.82rem!important;background:#25d366;color:#fff!important;border-radius:999px;font-size:.72rem;font-weight:700;padding:.15rem .65rem;text-decoration:none}
 .pesan:hover{background:#1da851}
 .tgl{margin-left:0;border:1.5px solid var(--terra);background:#fff;color:var(--terra);border-radius:999px;font:inherit;font-size:.72rem;font-weight:700;padding:.1rem .6rem;cursor:pointer}
@@ -162,6 +178,7 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
 #out{width:100%;min-height:200px;font-family:Consolas,monospace;font-size:.82rem;padding:.8rem;border:1.5px solid var(--line);border-radius:10px;margin-top:.4rem}
 @media(max-width:700px){.erow{grid-template-columns:1fr}.eitem .top{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#kbar[hidden],#ksheet[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -240,7 +257,7 @@ body.edit #editor{display:block;background:#fff;border-top:4px solid var(--terra
    stok: tambahkan habis: true pada menu atau varian yang sedang habis (hapus bila sudah tersedia lagi). diperbarui: tanggal terakhir stok dicek.
    kontak: nomor WhatsApp format 62812xxxx. */
 const DATA = {
-  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285360187634", peta: null, diperbarui: "15 Des 2026" },
+  kedai: { alamat: "Gampong Teungoh, Kecamatan Langsa Kota, Kota Langsa", jam: "Setiap hari, 09.00–23.00", kontak: "6285359420412", peta: null, diperbarui: "15 Des 2026" },
   menu: [
     { nama: "Ayam caplak", kategori: "Makanan", ikon: "🍗", ket: "", harga: null, foto: null, cadangan: "nasi-ayam-caplak.jpg", varian: [
         { nama: "Ayam saja", harga: 10000 },
@@ -274,13 +291,14 @@ const DATA = {
 /* ===== STOK LIVE (Supabase) =====
    Isi dua nilai ini dari proyek Supabase (lihat docs/stok-live.md).
    Bila dikosongkan, website tetap jalan memakai data statis di atas. */
-const LIVE = { url: "https://urcjsbhwdymrqcndcftd.supabase.co", anonKey: "sb_publishable_G5qX_uSE1lBYfVLyGODbSg_2JHrmhL4" };
+const LIVE = { url: "", anonKey: "" };
 
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const isMinum = k => /minum/i.test(k||"");
-const QTY = {};
+const QTY = {}, SYNC = {};
+try { Object.assign(QTY, JSON.parse(sessionStorage.getItem("pjs-keranjang") || "{}")); } catch(e){}
 let kat = "semua"; let STOK = null, DIPERBARUI = "", TOKEN = null;
 const kunci = (m,v) => slug(m.nama) + (v ? "__" + slug(v.nama) : "");
 
@@ -321,23 +339,22 @@ function renderMenu(){
       ctl.appendChild(sb); if (h0) li.classList.add("out");
       const key = adaV(m) ? kunci(m,v) : kunci(m);
       if (!h0 && !TOKEN && DATA.kedai.kontak){
-        const nm = adaV(m) ? (m.nama === "Jus" ? v.nama : m.nama + " (" + v.nama + ")") : m.nama;
+        const nm = nmItem(m,v,adaV(m));
         const st = document.createElement("span"); st.className = "step";
-        const mn = document.createElement("button"); mn.type = "button"; mn.textContent = "−"; mn.setAttribute("aria-label","Kurangi jumlah " + nm);
+        const mn = document.createElement("button"); mn.type = "button"; mn.textContent = "−"; mn.setAttribute("aria-label","Kurangi " + nm);
         const q = document.createElement("span"); q.className = "q";
-        const pl = document.createElement("button"); pl.type = "button"; pl.textContent = "+"; pl.setAttribute("aria-label","Tambah jumlah " + nm);
-        const pa = document.createElement("a"); pa.className = "pesan"; pa.textContent = "Pesan"; pa.target = "_blank"; pa.rel = "noopener";
-        const upd = () => { const j = QTY[key] || 1; q.textContent = j; pa.href = "https://wa.me/" + DATA.kedai.kontak + "?text=" + encodeURIComponent("Halo Kedai Pujasera, saya mau pesan " + j + " " + nm + "."); };
-        mn.addEventListener("click", () => { QTY[key] = Math.max(1, (QTY[key] || 1) - 1); upd(); });
-        pl.addEventListener("click", () => { QTY[key] = Math.min(99, (QTY[key] || 1) + 1); upd(); });
-        upd(); st.append(mn,q,pl); ctl.append(st,pa); }
+        const pl = document.createElement("button"); pl.type = "button"; pl.textContent = "+"; pl.setAttribute("aria-label","Tambah " + nm);
+        const upd = () => { const j = QTY[key] || 0; q.textContent = j; mn.disabled = j === 0; st.classList.toggle("aktif", j > 0); };
+        mn.addEventListener("click", () => { ubahQty(key, -1); });
+        pl.addEventListener("click", () => { ubahQty(key, 1); });
+        SYNC[key] = upd; upd(); st.append(mn,q,pl); ctl.append(st); }
       if (TOKEN){ const tb = document.createElement("button"); tb.type = "button"; tb.className = "tgl";
         const sk = !!(STOK && STOK[key]); tb.textContent = sk ? "Set tersedia" : "Set habis"; tb.addEventListener("click", () => setHabis(key, !sk, tb)); ctl.appendChild(tb); }
       li.append(n,p,ctl); ul.appendChild(li); });
     b.appendChild(ul);
     c.append(ph,b); g.appendChild(c);
   });
-  $("count").textContent = list.length + " menu ditampilkan";
+  $("count").textContent = list.length + " menu ditampilkan"; gambarKeranjang();
   const tgl = STOK && DIPERBARUI ? DIPERBARUI : (!STOK ? DATA.kedai.diperbarui : "");
   $("stokinfo").textContent = STOK ? ("Stok live" + (tgl ? ", terakhir diperbarui " + tgl : "") + ". Hubungi kedai untuk memastikan.") : (tgl ? "Status stok diperbarui: " + tgl + ". Hubungi kedai untuk memastikan." : "");
   $("empty").hidden = list.length > 0;
@@ -430,6 +447,59 @@ if (new URLSearchParams(location.search).has("edit")){
   });
 }
 $("only").addEventListener("change", renderAll);
+
+/* ---- keranjang ---- */
+function nmItem(m,v,ada){ return ada ? (m.nama === "Jus" ? v.nama : m.nama + " (" + v.nama + ")") : m.nama; }
+function semuaItem(){
+  const o = {};
+  DATA.menu.filter(m => m.nama).forEach(m => { const ada = !!(m.varian && m.varian.length);
+    (ada ? m.varian : [null]).forEach(v => { const key = ada ? kunci(m,v) : kunci(m);
+      const hb = STOK ? !!(STOK[kunci(m)] || (v && STOK[key])) : !!(m.habis || (v && v.habis));
+      o[key] = { nm: nmItem(m,v,ada), harga: ada ? v.harga : m.harga, habis: hb }; }); });
+  return o;
+}
+const fmt = n => "Rp" + Number(n).toLocaleString("id-ID");
+function isiKeranjang(){
+  const all = semuaItem(), out = [];
+  Object.keys(QTY).forEach(k => { if (QTY[k] > 0 && all[k] && !all[k].habis) out.push({ key: k, qty: QTY[k], ...all[k] }); else if (QTY[k] > 0 && !all[k]) delete QTY[k]; });
+  return out;
+}
+function simpanKeranjang(){ try { sessionStorage.setItem("pjs-keranjang", JSON.stringify(QTY)); } catch(e){} }
+function ubahQty(key, d){ QTY[key] = Math.max(0, Math.min(99, (QTY[key] || 0) + d)); if (!QTY[key]) delete QTY[key]; simpanKeranjang(); if (SYNC[key]) SYNC[key](); gambarKeranjang(); if (!$("ksheet").hidden) isiSheet(); }
+function pesanWA(list){
+  const total = list.reduce((t,i) => t + (i.harga ? i.harga * i.qty : 0), 0), ada0 = list.some(i => i.harga == null);
+  const t = "Halo Kedai Pujasera, saya mau pesan:\n" + list.map(i => "- " + i.qty + " " + i.nm).join("\n") + "\nTotal: " + fmt(total) + (ada0 ? " (belum termasuk menu yang harganya menyusul)" : "") + "\nTerima kasih.";
+  return "https://wa.me/" + DATA.kedai.kontak + "?text=" + encodeURIComponent(t);
+}
+function gambarKeranjang(){
+  const bar = $("kbar"); if (!bar) return;
+  const list = isiKeranjang();
+  const n = list.reduce((t,i) => t + i.qty, 0), total = list.reduce((t,i) => t + (i.harga ? i.harga * i.qty : 0), 0);
+  bar.hidden = n === 0; document.body.classList.toggle("kb", n > 0);
+  bar.querySelector(".ki").innerHTML = "🛒 " + n + " item<small>Total " + fmt(total) + "</small>";
+}
+function isiSheet(){
+  const list = isiKeranjang(), pn = $("ksheet").querySelector(".pn");
+  if (!list.length){ $("ksheet").hidden = true; return; }
+  const total = list.reduce((t,i) => t + (i.harga ? i.harga * i.qty : 0), 0);
+  pn.textContent = "";
+  const h = document.createElement("h3"); h.textContent = "Keranjang pesanan"; const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label","Tutup"); x.addEventListener("click", () => $("ksheet").hidden = true); h.appendChild(x); pn.appendChild(h);
+  list.forEach(i => { const r = document.createElement("div"); r.className = "kr";
+    const n = document.createElement("div"); n.className = "n"; n.textContent = i.nm; const sm = document.createElement("small"); sm.textContent = i.harga == null ? "Harga menyusul" : fmt(i.harga) + " × " + i.qty + " = " + fmt(i.harga * i.qty); n.appendChild(sm);
+    const st = document.createElement("span"); st.className = "step aktif"; const mn = document.createElement("button"); mn.type = "button"; mn.textContent = "−"; const q = document.createElement("span"); q.className = "q"; q.textContent = i.qty; const pl = document.createElement("button"); pl.type = "button"; pl.textContent = "+";
+    mn.addEventListener("click", () => ubahQty(i.key, -1)); pl.addEventListener("click", () => ubahQty(i.key, 1)); st.append(mn,q,pl); r.append(n,st); pn.appendChild(r); });
+  const t = document.createElement("div"); t.className = "tot"; t.innerHTML = "<span>Total</span><span>" + fmt(total) + "</span>"; pn.appendChild(t);
+  const a = document.createElement("div"); a.className = "aks";
+  const k = document.createElement("button"); k.type = "button"; k.className = "kos"; k.textContent = "Kosongkan"; k.addEventListener("click", () => { Object.keys(QTY).forEach(z => { delete QTY[z]; if (SYNC[z]) SYNC[z](); }); simpanKeranjang(); gambarKeranjang(); $("ksheet").hidden = true; });
+  const w = document.createElement("a"); w.href = pesanWA(list); w.target = "_blank"; w.rel = "noopener"; w.textContent = "Pesan via WhatsApp"; a.append(k,w); pn.appendChild(a);
+}
+(function(){
+  const bar = document.createElement("div"); bar.id = "kbar"; bar.hidden = true; bar.innerHTML = '<div class="ki"></div><button type="button">Lihat keranjang</button>';
+  const sh = document.createElement("div"); sh.id = "ksheet"; sh.hidden = true; sh.innerHTML = '<div class="pn" role="dialog" aria-label="Keranjang pesanan"></div>';
+  document.body.append(bar, sh);
+  bar.querySelector("button").addEventListener("click", () => { isiSheet(); if (isiKeranjang().length) $("ksheet").hidden = false; });
+  sh.addEventListener("click", e => { if (e.target === sh) sh.hidden = true; });
+})();
 
 /* ---- stok live (Supabase) ---- */
 const SB = () => LIVE.url.replace(/\/$/,"");
